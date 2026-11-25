@@ -17,15 +17,25 @@ O projeto tem como objetivo criar uma plataforma digital que conecte moda, cultu
 Funcionalidades:
 
 Cadastro de usuários: criação de contas para novos clientes.
+
 Login: autenticação dos usuários cadastrados.
+
 Perfil do usuário: visualização e edição de informações pessoais.
+
 Catálogo de produtos: exibição de peças de roupa e acessórios disponíveis.
+
 Pesquisa de produtos: busca de produtos por seus nomes.
+
 Página individual de produtos: apresentação de informações específicas de cada produto.
+
 Carrinho de compras: adição e gerenciamento dos produtos selecionados.
+
 Gerenciamento de endereços: cadastro e armazenamento de endereços de entrega.
+
 Finalização de pedidos: registro das compras realizadas.
+
 Acompanhamento de pedidos: consulta das informações e do status dos pedidos.
+
 Página de parceria: formulário para pessoas interessadas em estabelecer parcerias com a marca.
 
 
