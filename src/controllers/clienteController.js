@@ -58,7 +58,8 @@ async function cadastrarCliente(req, res) {
 
 const {
     buscarClientePorId,
-    atualizarCliente
+    atualizarCliente,
+    excluirCliente
 } = require('../services/clienteService');
 
 async function buscarPerfil(req, res) {
@@ -91,7 +92,7 @@ async function buscarPerfil(req, res) {
 
 async function atualizarPerfil(req, res) {
     try {
-        const { nome, email, senha, telefone } = req.body;
+        const { nome, email, telefone, cep, endereco } = req.body;
 
         const dados = {};
 
@@ -138,5 +139,28 @@ async function atualizarPerfil(req, res) {
     }
 }
 
-module.exports = { cadastrarCliente, buscarPerfil, atualizarPerfil
-};
+async function excluirMinhaConta(req, res) {
+    try {
+        const idCliente = req.cliente.id_cliente;
+
+        const cliente = await excluirCliente(idCliente);
+
+        if (!cliente) {
+            return res.status(404).json({
+                mensagem: 'Cliente não encontrado.'
+            });
+        }
+
+        return res.status(200).json({
+            mensagem: 'Conta excluída com sucesso.'
+        });
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({
+            mensagem: 'Erro ao excluir a conta.',
+            erro: erro.message
+        });
+    }
+}
+
+module.exports = { cadastrarCliente, buscarPerfil, atualizarPerfil, excluirMinhaConta };

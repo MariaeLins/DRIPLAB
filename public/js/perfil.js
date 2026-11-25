@@ -40,6 +40,38 @@ async function carregarPerfil() {
     }
 }
 
+const inputFotoPerfil = document.getElementById("input-foto-perfil");
+const imagemPerfil = document.getElementById("imagem-perfil");
+
+const FOTO_PERFIL_KEY = "fotoPerfil";
+
+const fotoSalva = localStorage.getItem(FOTO_PERFIL_KEY);
+
+if (fotoSalva) {
+    imagemPerfil.src = fotoSalva;
+}
+
+inputFotoPerfil.addEventListener("change", () => {
+    const arquivo = inputFotoPerfil.files[0];
+
+    if (!arquivo) return;
+
+    if (!arquivo.type.startsWith("image/")) {
+        alert("Selecione um arquivo de imagem.");
+        inputFotoPerfil.value = "";
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = () => {
+        imagemPerfil.src = leitor.result;
+        localStorage.setItem(FOTO_PERFIL_KEY, leitor.result);
+    };
+
+    leitor.readAsDataURL(arquivo);
+});
+
 // PERMITIR EDITAR AO CLICAR
 
 function habilitarEdicao(campo) {
@@ -105,3 +137,27 @@ if (botaoSair) {
         window.location.href = "./index.html";
     });
 }
+
+const botaoDeletarConta = document.getElementById("botao-deletar-conta");
+
+botaoDeletarConta.addEventListener("click", async () => {
+    const confirmar = confirm(
+        "Tem certeza de que deseja deletar sua conta? Esta ação não poderá ser desfeita."
+    );
+
+    if (!confirmar) return;
+
+    try {
+        await requisicaoAPI("/clientes/me", {
+            method: "DELETE"
+        });
+
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("cliente");
+
+        alert("Sua conta foi excluída.");
+        window.location.href = "../html/index.html";
+    } catch (erro) {
+        alert(erro.message || "Não foi possível excluir sua conta.");
+    }
+});

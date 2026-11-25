@@ -26,4 +26,15 @@ async function atualizarCliente(id, dados) {
     return cliente;
 }
 
-module.exports = { cadastrarCliente, buscarClientePorEmail, buscarClientePorId, atualizarCliente };
+async function excluirCliente(id) {
+    const cliente = await buscarClientePorId(id);
+
+    if (!cliente) {
+        return null;
+    }
+
+    await cliente.destroy();
+    return cliente;
+}
+
+module.exports = { cadastrarCliente, buscarClientePorEmail, buscarClientePorId, atualizarCliente, excluirCliente };

@@ -17,7 +17,21 @@
         </header>
 
         <div class="sua-foto">
-            <img src="../img/sua-foto.png" alt="Sua Foto">
+            <label for="input-foto-perfil" class="foto-perfil-label">
+                <img
+                    id="imagem-perfil"
+                    src="../img/sua-foto.png"
+                    alt="Foto do perfil"
+                >
+                <span>Alterar foto</span>
+            </label>
+
+            <input
+                type="file"
+                id="input-foto-perfil"
+                accept="image/*"
+                hidden
+            >
         </div>
 
         <p class="seus-dados">SEUS DADOS</p>
@@ -48,6 +62,10 @@
 
         <button type="button" id="botao-sair">
             SAIR DA CONTA
+        </button>
+
+        <button type="button" id="botao-deletar-conta">
+            DELETAR CONTA
         </button>
 
         <footer>

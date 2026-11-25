@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3000';
+const API_URL = "http://localhost:3000";
 
 async function requisicaoAPI(endpoint, opcoes = {}) {
     const token = sessionStorage.getItem('token');
@@ -18,7 +18,16 @@ async function requisicaoAPI(endpoint, opcoes = {}) {
         headers
     });
 
-    const resultado = await resposta.json();
+    const textoResposta = await resposta.text();
+
+    let resultado;
+    try {
+        resultado = JSON.parse(textoResposta);
+    } catch {
+        throw new Error(
+            `A API retornou uma resposta que não é JSON. Status: ${resposta.status}. Confira a rota no backend.`
+        );
+    }
 
     if (!resposta.ok) {
         throw new Error(
