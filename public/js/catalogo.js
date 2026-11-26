@@ -22,8 +22,8 @@ function obterProdutosDaPagina() {
             nome: nome ? nome.textContent.trim() : "Produto DripLab",
             preco: preco ? preco.textContent.trim() : "",
             imagem: imagem ? imagem.getAttribute("src") : "",
-            descricao: `Conheça o ${nome ? nome.textContent.trim() : "produto DripLab"}. Uma peça da nossa coleção de ${card.closest(".galeria-acessorios") ? "moletons" : "camisas"} streetwear.`,
-            categoria: card.closest(".galeria-acessorios")
+            descricao: `Conheça o ${nome ? nome.textContent.trim() : "produto DripLab"}. Uma peça da nossa coleção de ${card.closest(".galeria-moletons") ? "moletons" : "camisas"} streetwear.`,
+            categoria: card.closest(".galeria-moletons")
                 ? "Moletom"
                 : "Camisa",
                 tamanhos,
@@ -178,11 +178,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
-    if (document.body.id === "pagina-acessorios") {
+    if (document.body.id === "pagina-moletons") {
         await carregarCatalogo(
             "./index.html",
-            ".galeria-acessorios",
-            "#lista-acessorios"
+            ".galeria-moletons",
+            "#lista-moletons"
         );
     }
 

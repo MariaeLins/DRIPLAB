@@ -132,8 +132,6 @@ MODIFY cep VARCHAR(9) NULL;
 ALTER TABLE Clientes
 MODIFY endereco VARCHAR(255) NULL;
 
-show TABLES;
-
 SELECT * FROM Pedidos;
 
 SELECT * FROM Itens_carrinho;

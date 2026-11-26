@@ -51,6 +51,15 @@ html {
     scroll-behavior: smooth;
 }
 
+
+
+
+
+
+
+
+
+
 /* PÁGINA HOME */
 
 #container-home {
@@ -380,6 +389,7 @@ html {
     background-color: #EB238B;
     text-align: center;
     font-size: 15pt;
+    border-radius: 10px;
 }
 
 #menu li a {
@@ -412,7 +422,7 @@ html {
 /* CATÁLOGO DE PRODUTOS */
 
 .galeria-pecas,
-.galeria-acessorios {
+.galeria-moletons {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
@@ -422,11 +432,10 @@ html {
     box-sizing: border-box;
 }
 
-/* Em telas grandes: 375 x 525 px */
 
 @media (min-width: 1550px) {
     .galeria-pecas,
-    .galeria-acessorios {
+    .galeria-moletons {
         grid-template-columns: repeat(4, 375px);
         justify-content: space-evenly;
         gap: 0;
@@ -442,11 +451,12 @@ html {
     overflow: hidden;
     background-color: #151515;
     border-bottom: 8px solid #70851a;
+    border-radius: 15px;
     cursor: pointer;
 }
 
 .galeria-pecas .card-produto:nth-child(even),
-.galeria-acessorios .card-produto:nth-child(even) {
+.galeria-moletons .card-produto:nth-child(even) {
     border-bottom-color: #90245f;
 }
 
@@ -682,8 +692,8 @@ html {
     font-size: 20pt;
 }
 
-/* HOME RESPONSIVO */
 
+/* REPOSIVIDADE CELULAR - HOME */
 @media (max-width: 600px) {
 
     #cabecalho-home {
@@ -786,12 +796,14 @@ html {
     .logo-home {
         min-height: 90px;
         width: 100%;
+        clip-path: inset(40% 0 0 0);
     }
 
     .logo-home img {
         width: 85%;
         max-width: 350px;
         height: auto;
+        margin-top: 40px;
     }
 
     #menu {
@@ -824,7 +836,7 @@ html {
     }
 
     .galeria-pecas,
-    .galeria-acessorios {
+    .galeria-moletons {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -842,6 +854,8 @@ html {
         padding: 8px;
         gap: 6px;
         justify-content: center;
+        opacity: 0;
+        visibility: hidden;
     }
 
     .info-produto h3 {
@@ -959,6 +973,166 @@ html {
     }
 }
 
+/* RESPONSIVIDADE TABLETS - HOME */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    #cabecalho-home {
+        min-height: auto;
+        padding: 20px 18px;
+    }
+
+    .icones-superiores {
+        padding-left: 0;
+    }
+
+    .atalhos-direita {
+        gap: 12px;
+    }
+
+    .botao-jogo,
+    .botao-perfil,
+    .botao-carrinho,
+    .pesquisa-container {
+        width: 40px;
+        height: 40px;
+    }
+
+    .botao-jogo img,
+    .botao-perfil img,
+    .botao-carrinho img,
+    .botao-lupa img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo-home {
+        width: 85%;
+        min-height: 100px;
+        margin: -35px auto 0;
+    }
+
+    .logo-home img {
+        width: 80%;
+        max-width: 500px;
+        height: auto;
+    }
+
+    #menu {
+        margin-bottom: 35px;
+    }
+
+    #menu ul {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+    }
+
+    #menu li {
+        flex: 1;
+        min-width: 0;
+        padding: 14px 8px;
+        font-size: 12pt;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    #menu li a {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    #home h2 {
+        font-size: 28px;
+        margin-top: 55px;
+        padding: 0 15px 50px;
+    }
+
+    #home h2.pecas-vsd {
+        padding: 35px 25px 45px;
+    }
+
+    .galeria-pecas,
+    .galeria-moletons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 12px;
+        margin-bottom: 120px;
+    }
+
+    .info-produto {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .info-produto h3 {
+        font-size: 14px;
+    }
+
+    .preco-produto {
+        font-size: 15px;
+    }
+
+    .botao-detalhes {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .lista-resultados {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #quem-somos-nos {
+        width: 100%;
+        min-height: 650px;
+        height: auto;
+        padding: 40px 25px;
+        box-sizing: border-box;
+
+        background-image: url("../img/fundo-quem-somos.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+
+    }
+
+    #info-quem-somos {
+        width: 52%;
+        height: auto;
+        margin-left: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    #info-quem-somos h2 {
+        font-size: clamp(24px, 3.5vw, 36px);
+        margin-bottom: 20px;
+    }
+
+    #info-quem-somos p {
+        font-size: clamp(15px, 1.8vw, 18px);
+        line-height: 1.7;
+    }
+
+    .email-home {
+        padding-left: 20px;
+        font-size: clamp(14px, 1.8vw, 18px);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
 /* PÁGINA DE PRODUTO */
 
 body#pagina-produto {
@@ -1060,13 +1234,45 @@ body#pagina-produto #menu li:hover a {
     background-color: #5900ff;
 }
 
-/* RESPONSIVO */
 
+/* RESPONSIVIDADE TABLET - PRODUTO */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .logo-home{
+        clip-path: inset(30% 0 0 0);
+    }
+
+    .detalhes-produto {
+        grid-template-columns: 45% 55%;
+        min-height: 550px;
+    }
+
+    .imagem-detalhe,
+    .imagem-detalhe img {
+        min-height: 550px;
+    }
+
+    .informacoes-detalhe {
+        padding: 30px;
+        gap: 14px;
+    }
+
+    .informacoes-detalhe h2 {
+        font-size: 27px;
+    }
+
+    .preco-detalhe {
+        font-size: 22px;
+    }
+}
+
+/* RESPONSIVIDADE CELULAR - PRODUTO */
 @media (max-width: 600px) {
 
     .detalhes-produto {
         display: flex;
         flex-direction: column;
+        min-height: auto;
     }
 
     .imagem-detalhe {
@@ -1076,7 +1282,10 @@ body#pagina-produto #menu li:hover a {
     }
 
     .imagem-detalhe img {
-        min-height: 450px;
+        width: 100%;
+        height: 450px;
+        min-height: 0;
+        object-fit: cover;
     }
 
     .informacoes-detalhe {
@@ -1098,7 +1307,19 @@ body#pagina-produto #menu li:hover a {
     }
 }
 
-/* PÁGINA DE CADASTRO */
+
+
+
+
+
+
+
+
+
+
+
+
+/* PÁGINA DE CADASTRO/LOGIN */
 
 body#cadastro, body#login {
     min-height: 100vh;
@@ -1255,11 +1476,122 @@ body#cadastro footer, body#login footer {
     position: relative;
 }
 
-/* CADASTRO RESPONSIVO */
 
+/* RSPONSIVIDADE CADASTRO/LOGIN - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    body#cadastro,
+    body#login {
+        width: 100%;
+        min-height: 100vh;
+        border-top-width: 50px;
+    }
+
+    body#cadastro .icone-home,
+    body#login .icone-home {
+        top: -40px;
+        left: 15px;
+        width: 30px;
+        height: 30px;
+    }
+
+    img.icone-usuario {
+        width: 110px;
+        height: auto;
+        margin: 65px auto 45px;
+    }
+
+    #form-cadastro,
+    #form-login {
+        width: 55%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    input.cadastro,
+    input.login {
+        width: 100%;
+        padding: 12px 20px;
+        margin-bottom: 25px;
+        font-size: 16px;
+    }
+
+    .botao-cadastro,
+    .botao-login {
+        width: 60%;
+        max-width: 260px;
+        padding: 10px 20px;
+        margin: 30px auto 0;
+        font-size: 16pt;
+    }
+
+    p.ou {
+        margin-top: 35px;
+    }
+
+    #opcoes-de-cadastro,
+    #opcoes-de-login {
+        gap: 25px;
+        margin-top: 18px;
+    }
+
+    #opcoes-de-cadastro img,
+    #opcoes-de-login img {
+        width: 42px;
+        height: auto;
+    }
+
+    body#cadastro footer,
+    body#login footer {
+        width: 100%;
+        margin-top: 50px;
+    }
+
+    .container-cartao {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 500px;
+        margin: 0;
+        overflow: hidden;
+                background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 70%,
+            #5900ff 70%,
+            #5900ff 100%
+        );
+    }
+
+    img.cartao-roxo {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: top center;
+    }
+
+    #info-footer {
+        top: 35%;
+        left: 7%;
+        width: 90%;
+    }
+
+    #info-footer h2 {
+        font-size: 17px;
+    }
+
+    #info-footer h3 {
+        font-size: 14px;
+    }
+}
+
+
+/* RESPONSIVIDADE CADASTRO/LOGIN - CELULAR */
 @media (max-width: 600px) {
 
-    body#cadastro, body#login {
+    body#cadastro,
+    body#login {
         width: 100%;
         min-height: 100vh;
         padding: 0;
@@ -1283,13 +1615,15 @@ body#cadastro footer, body#login footer {
         margin: 45px auto 35px;
     }
 
-    #form-cadastro, #form-login {
+    #form-cadastro,
+    #form-login {
         width: 85%;
         max-width: 400px;
         margin: 0 auto;
     }
 
-    input.cadastro, input.login {
+    input.cadastro,
+    input.login {
         width: 100%;
         min-height: 50px;
         padding: 12px 18px;
@@ -1297,11 +1631,13 @@ body#cadastro footer, body#login footer {
         font-size: 14px;
     }
 
-    input.cadastro::placeholder, input.login::placeholder {
+    input.cadastro::placeholder,
+    input.login::placeholder {
         font-size: 13px;
     }
 
-    .botao-cadastro, .botao-login {
+    .botao-cadastro,
+    .botao-login {
         width: 65%;
         max-width: 220px;
         padding: 10px 15px;
@@ -1316,18 +1652,21 @@ body#cadastro footer, body#login footer {
         text-align: center;
     }
 
-    #opcoes-de-cadastro, #opcoes-de-login {
+    #opcoes-de-cadastro,
+    #opcoes-de-login {
         gap: 20px;
         margin-top: 15px;
         font-size: 13px;
     }
 
-    #opcoes-de-cadastro img, #opcoes-de-login img {
+    #opcoes-de-cadastro img,
+    #opcoes-de-login img {
         width: 35px;
         height: auto;
     }
 
-    body#cadastro footer, body#login footer {
+    body#cadastro footer,
+    body#login footer {
         width: 100%;
         margin-top: 50px;
         padding: 0;
@@ -1360,9 +1699,9 @@ body#cadastro footer, body#login footer {
     #info-footer {
         position: absolute;
         z-index: 1;
-        top: 30%;
-        left: 4%;
-        width: 100%;
+        top: 20%;
+        left: 5%;
+        width: 92%;
     }
 
     #info-footer h2 {
@@ -1391,6 +1730,15 @@ body#cadastro footer, body#login footer {
     }
 }
 
+
+
+
+
+
+
+
+
+
 /* PÁGINA DE PERFIL */
 
 body#perfil {
@@ -1406,7 +1754,7 @@ body#perfil {
 #container-principal {
     position: relative;
     background-color: #000;
-    width: 60%;
+    width: 50%;
     margin: 0 auto;
     padding: 0;
     box-shadow: 5px 5px 25px rgba(0, 0, 0, 0.5);
@@ -1431,7 +1779,7 @@ body#perfil {
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-top: 80px;
+    margin-top: 40px;
 }
 
 .foto-perfil-label {
@@ -1468,31 +1816,27 @@ body#perfil {
     background-color: #48494D;
     border: 1px solid #48494D;
     border-radius: 50px;
-    padding: 20px;
-    width: 20%;
+    padding: 14px 18px;
+    width: 25%;
     text-align: center;
-    margin: auto;
-    margin-top: 50px;
+    margin: 25px auto 0;
     font-weight: 500;
-    font-size: 15pt;
+    font-size: 13pt;
 }
 
 .info-perfil {
     background-color: #fff;
     color: #000;
-    padding: 5px 0 40px 20px;
-    width: 40%;
+    padding: 5px 0 25px 20px;
+    width: 55%;
     border: 1px solid #fff;
     border-radius: 100px;
-    margin: auto;
-    margin-top: 100px;
+    margin: 45px auto 0;
 }
-
-/* EDIÇÃO DE CEP E ENDEREÇO */
 
 .info-perfil label {
     display: block;
-    margin: 15px 0 5px;
+    margin: 12px 0 5px;
     font-size: 13pt;
     text-align: left;
 }
@@ -1518,14 +1862,14 @@ body#perfil {
 
 #salvar-endereco,
 #botao-sair {
-    margin: 15px auto 0;
-    padding: 10px 25px;
+    margin: 12px auto 0;
+    padding: 8px 20px;
     border: none;
     border-radius: 25px;
     background-color: #EB238B;
     color: #fff;
     font-family: 'InriaSerif-Regular';
-    font-size: 12pt;
+    font-size: 11pt;
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -1541,21 +1885,21 @@ body#perfil {
 
 #botao-sair {
     display: block;
-    margin-top: 200px;
-    padding: 15px 35px;
-    font-size: 15pt;
+    margin-top: 80px;
+    padding: 10px 25px;
+    font-size: 12pt;
 }
 
 #botao-deletar-conta {
     display: block;
-    margin: 25px auto 0;
-    padding: 15px 35px;
+    margin: 15px auto 0;
+    padding: 10px 25px;
     border: none;
     border-radius: 25px;
     background-color: #555;
     color: #fff;
     font-family: 'InriaSerif-Regular';
-    font-size: 15pt;
+    font-size: 12pt;
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -1566,8 +1910,8 @@ body#perfil {
 
 footer {
     background-color: #48494D;
-    margin-top: 150px;
-    padding: 100px 100px 400px 100px;
+    margin-top: 80px;
+    padding: 60px 70px 180px;
     position: relative;
     font-family: 'InriaSerif-Regular', serif;
     font-weight: 500;
@@ -1576,14 +1920,14 @@ footer {
 .links-pag {
     display: flex;
     flex-direction: column;
-    font-size: 15pt;
-    gap: 30px;
+    font-size: 12pt;
+    gap: 20px;
 }
 
 .links-pag a {
     text-decoration: none;
     color: #fff;
-    width: 130px;
+    width: 110px;
     transition: 0.3s ease;
 }
 
@@ -1596,29 +1940,116 @@ footer {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 100px;
-    right: 100px;
-    font-size: 15pt;
+    top: 60px;
+    right: 70px;
+    font-size: 12pt;
 }
 
 .contato h2 {
     all: unset;
-    font-size: 20pt;
+    font-size: 16pt;
     line-height: 1;
 }
 
 .contato p {
     margin-top: 5px;
-    margin-bottom: 60px;
+    margin-bottom: 35px;
     font-style: italic;
 }
 
 .contato p:last-of-type {
-    margin-top: -50px;
+    margin-top: -25px;
 }
 
-/* PERFIL RESPONSIVO */
 
+/* RESPONSIVIDADE PERFIL - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    body#perfil {
+        padding: 30px 20px;
+    }
+
+    #container-principal {
+        width: 70%;
+    }
+
+    .seus-dados {
+        width: 40%;
+        max-width: 300px;
+        padding: 12px;
+        font-size: 12pt;
+        margin-top: 25px;
+    }
+
+    .info-perfil {
+        width: 75%;
+        padding: 12px 20px 25px;
+        margin-top: 40px;
+        border-radius: 50px;
+    }
+
+    #perfil .sua-foto {
+        margin-top: 35px;
+    }
+
+    .foto-perfil-label {
+        width: 140px;
+        height: 140px;
+    }
+
+    .info-perfil label {
+        font-size: 12pt;
+    }
+
+    .info-perfil input {
+        width: 90%;
+        font-size: 13pt;
+    }
+
+    #botao-sair {
+        margin-top: 60px;
+        padding: 10px 25px;
+        font-size: 12pt;
+    }
+
+    #botao-deletar-conta {
+        padding: 10px 25px;
+        font-size: 12pt;
+    }
+
+    footer {
+        margin-top: 60px;
+        padding: 45px 35px 150px;
+    }
+
+    .links-pag {
+        font-size: 11pt;
+        gap: 18px;
+    }
+
+    .contato {
+        top: 45px;
+        right: 35px;
+        font-size: 11pt;
+        max-width: 45%;
+    }
+
+    .contato h2 {
+        font-size: 14pt;
+    }
+
+    .contato p {
+        overflow-wrap: anywhere;
+        margin-bottom: 30px;
+    }
+
+    .contato p:last-of-type {
+        margin-top: -20px;
+    }
+}
+
+
+/* RESPONSIVIDADE PERFIL - CELULAR */
 @media (max-width: 600px) {
 
     body#perfil {
@@ -1632,6 +2063,24 @@ footer {
         margin: 0 auto;
     }
 
+    .seus-dados {
+        width: 75%;
+        max-width: 250px;
+        padding: 10px;
+        margin: 20px auto;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .info-perfil {
+        width: 90%;
+        min-height: 45px;
+        padding: 10px 12px;
+        margin: 18px auto;
+        font-size: 13px;
+        border-radius: 30px;
+    }
+
     #cabecalho-perfil {
         padding: 10px;
     }
@@ -1643,30 +2092,12 @@ footer {
     }
 
     #perfil .sua-foto {
-        margin-top: 40px;
+        margin-top: 25px;
     }
 
     .foto-perfil-label {
         width: 120px;
         height: 120px;
-    }
-
-    .seus-dados {
-        width: 65%;
-        max-width: 250px;
-        padding: 12px;
-        margin: 30px auto;
-        font-size: 14px;
-        text-align: center;
-    }
-
-    .info-perfil {
-        width: 80%;
-        min-height: 45px;
-        padding: 12px 15px;
-        margin: 25px auto;
-        font-size: 13px;
-        border-radius: 30px;
     }
 
     .info-perfil label {
@@ -1683,22 +2114,35 @@ footer {
         font-size: 12px;
     }
 
+    #botao-sair,
     #botao-deletar-conta {
+        width: 220px;
+        box-sizing: border-box;
         font-size: 12px;
-        padding: 12px 25px;
+        padding: 10px 20px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #botao-sair {
+        margin-top: 45px;
+    }
+
+    #botao-deletar-conta {
+        margin-top: 15px;
     }
 
     footer {
-        margin-top: 80px;
-        padding: 35px 20px;
+        margin-top: 45px;
+        padding: 25px 20px;
         display: flex;
         flex-direction: column;
-        gap: 35px;
+        gap: 25px;
     }
 
     .links-pag {
-        font-size: 13px;
-        gap: 18px;
+        font-size: 11px;
+        gap: 12px;
     }
 
     .links-pag a {
@@ -1707,24 +2151,34 @@ footer {
 
     .contato {
         position: static;
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .contato h2 {
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.4;
     }
 
     .contato p {
         margin-top: 5px;
-        margin-bottom: 25px;
+        margin-bottom: 18px;
         overflow-wrap: anywhere;
     }
 
     .contato p:last-of-type {
-        margin-top: -20px;
+        margin-top: -12px;
     }
 }
+
+
+
+
+
+
+
+
+
+
 
 /* PÁGINA DE PARCERIAS */
 
@@ -1940,7 +2394,109 @@ body#parceria footer {
     position: relative;
 }
 
-/* PARCERIA RESPONSIVO */
+/* RESPONSIVIDADE PARCERIA - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    body#parceria {
+        width: 100%;
+        min-height: 100vh;
+        background-size: 100% 100%;
+    }
+
+    #menu-parceria {
+        padding: 0 15px;
+    }
+
+    #menu-parceria a:nth-child(1),
+    #menu-parceria a:nth-child(2) {
+        margin-top: 15px;
+    }
+
+    #menu-parceria img {
+        max-width: 40px;
+        height: auto;
+    }
+
+    h1.parceria {
+        font-size: 28pt;
+        line-height: 1.3;
+        margin: 35px 25px 55px;
+    }
+
+    #form-parceria {
+        width: 60%;
+        max-width: 650px;
+    }
+
+    input.parceria {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 35px;
+        padding: 12px 25px;
+    }
+
+    textarea.parceria {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .botao-parceria {
+        font-size: 16pt;
+        padding: 10px 40px;
+        margin-top: 35px;
+    }
+
+    body#parceria footer {
+        width: 100%;
+        margin-top: 70px;
+    }
+
+    #info-parceria {
+        width: 75%;
+        margin: 0 auto 30px;
+        padding: 20px 15px;
+    }
+
+    .info-pa {
+        width: auto;
+        margin-bottom: 35px;
+    }
+
+    .info-pa:nth-child(1) {
+        align-self: flex-end;
+        margin-right: 0%;
+        text-align: left;
+    }
+
+    .info-pa:nth-child(2) {
+        align-self: center;
+        width: auto;
+        margin-left: 50%;
+        text-align: left;
+    }
+
+    .info-pa:nth-child(3) {
+        align-self: flex-start;
+        width: auto;
+        margin-left: 35%;
+        text-align: left;
+    }
+
+    #info-parceria h2 {
+        font-size: 15px;
+    }
+
+    #info-parceria h3 {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .redes {
+        gap: 12px;
+    }
+}
+
+/* RESPONSIVIDADE PARCERIA - CELULAR */
 
 @media (max-width: 600px) {
 
@@ -2063,14 +2619,14 @@ body#parceria footer {
         align-self: flex-end;
         width: auto;
         margin: 0 5% 35px 0;
-        text-align: right;
+        text-align: left;
     }
 
     .info-pa:nth-child(2) {
         align-self: center;
         width: auto;
         margin: 0 0 35px 15%;
-        text-align: center;
+        text-align: left;
     }
 
     .info-pa:nth-child(3) {
@@ -2101,6 +2657,13 @@ body#parceria footer {
         margin: 0;
     }
 }
+
+
+
+
+
+
+
 
 /* PÁGINA DE CARRINHO */
 
@@ -2271,7 +2834,72 @@ body#carrinho .topo-carrinho h2 {
     cursor: not-allowed;
 }
 
-/* CARRINHO RESPONSIVO */
+/* RESPONSIVIDADE CARRINHO - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    body#carrinho {
+        padding: 20px 0;
+        align-items: flex-start;
+    }
+
+    body#carrinho .container-carrinho {
+        width: 85%;
+        max-width: 900px;
+        min-height: 90vh;
+    }
+
+    body#carrinho .topo-carrinho {
+        padding: 10px 15px;
+        gap: 12px;
+    }
+
+    body#carrinho .topo-carrinho h2 {
+        font-size: 17px;
+    }
+
+    #lista-carrinho {
+        padding: 18px;
+    }
+
+    .item-carrinho {
+        gap: 18px;
+        padding: 18px 0;
+    }
+
+    .item-carrinho img {
+        width: 110px;
+        height: 140px;
+        flex-shrink: 0;
+    }
+
+    .dados-item h3 {
+        font-size: 16px;
+    }
+
+    .dados-item p {
+        font-size: 14px;
+    }
+
+    .controles-quantidade {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    #resumo-carrinho {
+        padding: 18px;
+    }
+
+    #resumo-carrinho h3 {
+        font-size: 17px;
+    }
+
+    #botao-comprar {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+}
+
+/* RESPONSIVIDADE CARRINHO - CELULAR */
 
 @media (max-width: 600px) {
 
@@ -2322,7 +2950,26 @@ body#carrinho .topo-carrinho h2 {
     #resumo-carrinho h3 {
         font-size: 15px;
     }
+
+    #botao-comprar {
+        width: auto;
+        max-width: 250px;
+        padding: 10px 18px;
+        margin-top: 15px;
+        font-size: 13px;
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 /* PÁGINA DE NOVIDADES */
 
@@ -2417,7 +3064,57 @@ body#carrinho .topo-carrinho h2 {
     color: #fff;
 }
 
-/* NOVIDADES RESPONSIVO */
+/* RESPONSIVIDADE NOVIDADES - TABLET */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    #novidades {
+        border-top-width: 45px;
+        border-left-width: 8px;
+        border-right-width: 8px;
+    }
+
+    #novidades .home-novidades {
+        top: -36px;
+        left: 10px;
+        width: 27px;
+        height: 27px;
+    }
+
+    #novidades .pagina-novidades {
+        padding: 45px 25px 70px;
+        margin-top: 25px;
+    }
+
+    #novidades .novidade {
+        width: 70%;
+        max-width: 650px;
+        margin-bottom: 80px;
+    }
+
+    #novidades .titulo-novidade {
+        min-height: 130px;
+        padding: 15px;
+    }
+
+    #novidades .titulo-novidade h1 {
+        font-size: clamp(35px, 5vw, 50px);
+    }
+
+    #novidades .titulo-novidade h2 {
+        font-size: clamp(30px, 4.5vw, 45px);
+    }
+
+    #novidades .novidade:last-child .titulo-novidade h2 {
+        font-size: clamp(21px, 3vw, 25px);
+    }
+
+    #novidades .novidade p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+/* RESPONSIVIDADE NOVIDADES - CELULAR */
 
 @media screen and (max-width: 600px) {
 
@@ -2479,6 +3176,17 @@ body#carrinho .topo-carrinho h2 {
     }
 }
 
+
+
+
+
+
+
+
+
+
+
+
 /* PÁGINA DE PEÇAS */
 
 body#pagina-pecas {
@@ -2486,12 +3194,6 @@ body#pagina-pecas {
     min-height: 100vh;
     background-color: #2e2d2d;
 }
-
-/*
-O cabeçalho de Peças utiliza as mesmas regras globais da Home.
-Não adicionar regras específicas para #cabecalho-home,
-#container-home, .icones-superiores ou .atalhos-direita aqui.
-*/
 
 #conteudo-pecas {
     width: 100%;
@@ -2614,18 +3316,58 @@ body#pagina-pecas .botao-detalhes:hover {
     background: #5900ff;
 }
 
-/* Telas grandes */
+/* RESPONSIVIDADE PEÇAS - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
 
-@media (min-width: 1550px) {
+    #conteudo-pecas {
+        padding-top: 40px;
+    }
+
+    .titulo-categoria {
+        font-size: 22pt;
+        margin-bottom: 45px;
+    }
+
     body#pagina-pecas .galeria-pecas {
-        grid-template-columns: repeat(4, 375px);
-        justify-content: space-evenly;
-        gap: 0;
-        padding: 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 15px;
+        margin-bottom: 150px;
+    }
+
+    body#pagina-pecas .card-produto {
+        aspect-ratio: 375 / 525;
+    }
+
+    body#pagina-pecas .info-produto {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    body#pagina-pecas .info-produto h3 {
+        font-size: 14px;
+    }
+
+    body#pagina-pecas .preco-produto {
+        font-size: 16px;
+    }
+
+    body#pagina-pecas .info-produto label {
+        font-size: 12px;
+    }
+
+    body#pagina-pecas .info-produto select {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    body#pagina-pecas .botao-detalhes {
+        padding: 9px;
+        font-size: 12px;
     }
 }
 
-/* Celulares */
+/* RESPONSIVIDADE PECAS - CELULAR */
 
 @media (max-width: 600px) {
 
@@ -2677,20 +3419,30 @@ body#pagina-pecas .botao-detalhes:hover {
     }
 }
 
-/* PÁGINA DE ACESSÓRIOS */
 
-body#pagina-acessorios {
+
+
+
+
+
+
+
+
+
+/* PÁGINA DE MOLETONS */
+
+body#pagina-moletons {
     width: 100%;
     min-height: 100vh;
     background-color: #2e2d2d;
 }
 
-#conteudo-acessorios {
+#conteudo-moletons {
     width: 100%;
     padding-top: 50px;
 }
 
-body#pagina-acessorios .galeria-acessorios {
+body#pagina-moletons .galeria-moletons {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 15px;
@@ -2699,7 +3451,7 @@ body#pagina-acessorios .galeria-acessorios {
     width: 100%;
 }
 
-body#pagina-acessorios .card-produto {
+body#pagina-moletons .card-produto {
     position: relative;
     width: 100%;
     aspect-ratio: 375 / 525;
@@ -2710,22 +3462,22 @@ body#pagina-acessorios .card-produto {
     cursor: pointer;
 }
 
-body#pagina-acessorios .card-produto:nth-child(even) {
+body#pagina-moletons .card-produto:nth-child(even) {
     border-bottom-color: #90245f;
 }
 
-body#pagina-acessorios .imagem-produto,
-body#pagina-acessorios .imagem-produto img {
+body#pagina-moletons .imagem-produto,
+body#pagina-moletons .imagem-produto img {
     width: 100%;
     height: 100%;
 }
 
-body#pagina-acessorios .imagem-produto img {
+body#pagina-moletons .imagem-produto img {
     display: block;
     object-fit: cover;
 }
 
-body#pagina-acessorios .info-produto {
+body#pagina-moletons .info-produto {
     position: absolute;
     inset: 0;
     display: flex;
@@ -2739,30 +3491,30 @@ body#pagina-acessorios .info-produto {
     transition: opacity 0.3s ease;
 }
 
-body#pagina-acessorios .card-produto:hover .info-produto,
-body#pagina-acessorios .card-produto:focus-within .info-produto {
+body#pagina-moletons .card-produto:hover .info-produto,
+body#pagina-moletons .card-produto:focus-within .info-produto {
     opacity: 1;
     visibility: visible;
 }
 
-body#pagina-acessorios .info-produto h3 {
+body#pagina-moletons .info-produto h3 {
     font-size: 17px;
     margin: 0;
     color: #fff;
 }
 
-body#pagina-acessorios .preco-produto {
+body#pagina-moletons .preco-produto {
     color: #b8d32e;
     font-size: 18px;
     margin: 0 0 8px;
 }
 
-body#pagina-acessorios .info-produto label {
+body#pagina-moletons .info-produto label {
     font-family: 'HostGrotesk-VariableFont_wght', sans-serif;
     font-size: 14px;
 }
 
-body#pagina-acessorios .info-produto select {
+body#pagina-moletons .info-produto select {
     width: 100%;
     padding: 9px;
     background: #292929;
@@ -2771,7 +3523,7 @@ body#pagina-acessorios .info-produto select {
     border-radius: 3px;
 }
 
-body#pagina-acessorios .botao-detalhes {
+body#pagina-moletons .botao-detalhes {
     width: 100%;
     padding: 12px;
     margin-top: 10px;
@@ -2783,64 +3535,108 @@ body#pagina-acessorios .botao-detalhes {
     transition: background-color 0.3s ease;
 }
 
-body#pagina-acessorios .botao-detalhes:hover {
+body#pagina-moletons .botao-detalhes:hover {
     background: #5900ff;
 }
 
-@media (min-width: 1550px) {
-    body#pagina-acessorios .galeria-acessorios {
-        grid-template-columns: repeat(4, 375px);
-        justify-content: space-evenly;
-        gap: 0;
-        padding: 0;
+/* RESPONSIVIDADE MOLETONS - TABLET */
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    #conteudo-moletons {
+        padding-top: 40px;
+    }
+
+    body#pagina-moletons .titulo-categoria {
+        font-size: 22pt;
+        margin-bottom: 45px;
+    }
+
+    body#pagina-moletons .galeria-moletons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0 15px;
+        margin-bottom: 150px;
+    }
+
+    body#pagina-moletons .card-produto {
+        aspect-ratio: 375 / 525;
+    }
+
+    body#pagina-moletons .info-produto {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    body#pagina-moletons .info-produto h3 {
+        font-size: 14px;
+    }
+
+    body#pagina-moletons .preco-produto {
+        font-size: 16px;
+    }
+
+    body#pagina-moletons .info-produto label {
+        font-size: 12px;
+    }
+
+    body#pagina-moletons .info-produto select {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    body#pagina-moletons .botao-detalhes {
+        padding: 9px;
+        font-size: 12px;
     }
 }
 
+
+/* RESPONSIVIDADE MOLETONS - CELULAR*/
 @media (max-width: 600px) {
 
-    #conteudo-acessorios {
+    #conteudo-moletons {
         padding-top: 30px;
     }
 
-    body#pagina-acessorios .titulo-categoria {
+    body#pagina-moletons .titulo-categoria {
         font-size: 16pt;
         margin-bottom: 30px;
     }
 
-    body#pagina-acessorios .galeria-acessorios {
+    body#pagina-moletons .galeria-moletons {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
         padding: 0 12px;
         margin-bottom: 70px;
     }
 
-    body#pagina-acessorios .card-produto {
+    body#pagina-moletons .card-produto {
         aspect-ratio: 375 / 525;
     }
 
-    body#pagina-acessorios .info-produto {
+    body#pagina-moletons .info-produto {
         gap: 6px;
         padding: 8px;
     }
 
-    body#pagina-acessorios .info-produto h3 {
+    body#pagina-moletons .info-produto h3 {
         font-size: 11px;
     }
 
-    body#pagina-acessorios .preco-produto {
+    body#pagina-moletons .preco-produto {
         font-size: 13px;
     }
 
-    body#pagina-acessorios .info-produto label {
+    body#pagina-moletons .info-produto label {
         font-size: 10px;
     }
 
-    body#pagina-acessorios .info-produto select {
+    body#pagina-moletons .info-produto select {
         padding: 5px;
         font-size: 10px;
     }
 
-    body#pagina-acessorios .botao-detalhes {
+    body#pagina-moletons .botao-detalhes {
         padding: 7px;
         font-size: 9px;
     }

@@ -1,6 +1,3 @@
-
-const nodemailer = require('nodemailer');
-
 const {
     cadastrarSolicitacao,
     listarSolicitacoes,
@@ -8,15 +5,6 @@ const {
     atualizarStatus,
     excluirSolicitacao
 } = require('../services/solicitacaoParceriaService');
-
-// Configuração do envio de e-mail
-const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL_REMETENTE,
-        pass: process.env.EMAIL_SENHA
-    }
-});
 
 // Cadastrar solicitação
 async function cadastrar(req, res) {
@@ -37,34 +25,16 @@ async function cadastrar(req, res) {
             mensagem
         });
 
-        // Enviar e-mail
-        await transporter.sendMail({
-            from: process.env.EMAIL_REMETENTE,
-            to: process.env.EMAIL_DESTINO,
-            replyTo: email,
-            subject: 'Nova solicitação de parceria - DripLab',
-            text: `
-Nova solicitação de parceria!
-
-Nome: ${nome}
-E-mail: ${email}
-Telefone: ${telefone}
-
-Mensagem:
-${mensagem}
-            `
-        });
-
         return res.status(201).json({
             mensagem: 'Solicitação enviada com sucesso!',
             solicitacao
         });
 
     } catch (erro) {
-        console.error('Erro ao enviar solicitação:', erro);
+        console.error('Erro ao cadastrar solicitação:', erro);
 
         return res.status(500).json({
-            mensagem: 'Erro ao enviar solicitação',
+            mensagem: 'Erro ao cadastrar solicitação',
             erro: erro.message
         });
     }
