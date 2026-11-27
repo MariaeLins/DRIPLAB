@@ -132,6 +132,56 @@ MODIFY cep VARCHAR(9) NULL;
 ALTER TABLE Clientes
 MODIFY endereco VARCHAR(255) NULL;
 
+
+-- =========================================================
+-- DADOS INICIAIS (produtos da loja)
+-- Os NOMES, TAMANHOS e CORES precisam ser iguais aos do index.html,
+-- porque o carrinho usa essas informações para achar a variação.
+-- INSERT IGNORE: pode rodar o arquivo várias vezes sem duplicar.
+-- =========================================================
+
+INSERT IGNORE INTO Categorias (id_categoria, nome) VALUES
+(1, 'Moletom'),
+(2, 'Camisa');
+
+INSERT IGNORE INTO Produtos (id_produto, nome, descricao, imagem, preco, id_categoria) VALUES
+(1, 'Moletom Branco DripLab', 'Uma peça da nossa coleção de moletons streetwear.', '../img/produtos/moletombranco.jpg', 99.90, 1),
+(2, 'Moletom Preto DripLab', 'Uma peça da nossa coleção de moletons streetwear.', '../img/produtos/moletompreto.jpg', 99.90, 1),
+(3, 'Moletom Rosa DripLab', 'Uma peça da nossa coleção de moletons streetwear.', '../img/produtos/moletomrosa.jpg', 99.90, 1),
+(4, 'Moletom Roxo DripLab', 'Uma peça da nossa coleção de moletons streetwear.', '../img/produtos/moletomroxo.jpg', 99.90, 1),
+(5, 'Camiseta Azul DripLab', 'Uma peça da nossa coleção de camisas streetwear.', '../img/produtos/camisaazul.jpg', 99.90, 2),
+(6, 'Camiseta Branca DripLab', 'Uma peça da nossa coleção de camisas streetwear.', '../img/produtos/camisabranca.jpg', 99.90, 2),
+(7, 'Camiseta Cinza DripLab', 'Uma peça da nossa coleção de camisas streetwear.', '../img/produtos/camisacinza.jpg', 99.90, 2),
+(8, 'Camiseta Preta DripLab', 'Uma peça da nossa coleção de camisas streetwear.', '../img/produtos/camisapreta.jpg', 99.90, 2);
+
+INSERT IGNORE INTO Variacoes_produto (tamanho, cor, quant_estoque, id_produto) VALUES
+('P', 'Branco', 20, 1),
+('M', 'Branco', 20, 1),
+('G', 'Branco', 20, 1),
+('P', 'Preto', 20, 2),
+('M', 'Preto', 20, 2),
+('G', 'Preto', 20, 2),
+('P', 'Rosa', 20, 3),
+('M', 'Rosa', 20, 3),
+('G', 'Rosa', 20, 3),
+('P', 'Roxo', 20, 4),
+('M', 'Roxo', 20, 4),
+('G', 'Roxo', 20, 4),
+('P', 'Azul', 20, 5),
+('M', 'Azul', 20, 5),
+('G', 'Azul', 20, 5),
+('P', 'Branco', 20, 6),
+('M', 'Branco', 20, 6),
+('G', 'Branco', 20, 6),
+('P', 'Cinza', 20, 7),
+('M', 'Cinza', 20, 7),
+('G', 'Cinza', 20, 7),
+('P', 'Preto', 20, 8),
+('M', 'Preto', 20, 8),
+('G', 'Preto', 20, 8);
+
+show TABLES;
+
 SELECT * FROM Pedidos;
 
 SELECT * FROM Itens_carrinho;

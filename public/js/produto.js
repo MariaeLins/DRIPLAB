@@ -53,7 +53,7 @@ if (produto) {
     }
 } else {
     document.querySelector(".detalhes-produto").innerHTML =
-        "<p>Produto não encontrado. Volte à loja e escolha um produto.</p>";
+        '<p>Produto não encontrado. <a href="./index.html#drip"><strong>Volte à loja</strong></a> e escolha um produto.</p>';
 }
 
 botaoAdicionar.addEventListener("click", () => {
@@ -88,6 +88,7 @@ botaoAdicionar.addEventListener("click", () => {
     }
 
     localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+    window.dispatchEvent(new Event("carrinhoAtualizado"));
 
-    mensagem.textContent = "Produto adicionado ao carrinho!";
+    mensagem.innerHTML = 'Produto adicionado! <a href="./carrinho.html">Ver carrinho</a>';
 });

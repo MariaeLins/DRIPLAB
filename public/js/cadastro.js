@@ -1,6 +1,16 @@
 
 const formulario = document.getElementById("form-cadastro");
 
+// Página para voltar depois do cadastro (ex.: cadastro.html?voltar=carrinho.html)
+const parametroVoltar = new URLSearchParams(location.search).get("voltar");
+const paginaDestino = /^[a-z]+\.html$/.test(parametroVoltar || "")
+    ? "./" + parametroVoltar
+    : "./index.html";
+
+if (parametroVoltar) {
+    document.getElementById("link-trocar").href += "?voltar=" + parametroVoltar;
+}
+
 formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -11,7 +21,7 @@ formulario.addEventListener("submit", async function(event) {
     const confirmarSenha = document.getElementById("confirmar-senha").value;
 
     if (senha !== confirmarSenha) {
-        alert("As senhas não coincidem!");
+        mostrarAviso("As senhas não coincidem!", "erro");
         return;
     }
 
@@ -40,9 +50,9 @@ formulario.addEventListener("submit", async function(event) {
             JSON.stringify(resultadoLogin.cliente)
         );
 
-        window.location.href = "./index.html";
+        window.location.href = paginaDestino;
 
     } catch (erro) {
-        alert(erro.message);
+        mostrarAviso(erro.message, "erro");
     }
 });

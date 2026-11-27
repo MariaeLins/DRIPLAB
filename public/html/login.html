@@ -1,67 +1,87 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <title>Login | DripLab</title>
 </head>
+
 <body id="login">
 
-    <a href="./index.html" class="icone-home">
-        <img src="../img/icone-home.png" alt="Página inicial">
-    </a>
-
-    <img src="../img/icone-usuario.png" class="icone-usuario" alt="icone de usuário">
-    <form id="form-login">
-        <input type="email" id="email" name="email" placeholder="E-MAIL" class="login" required>
-        <input type="password" id="senha" name="senha" placeholder="SENHA" class="login" required>
-        <input type="submit" value="Login" class="botao-login">
-    </form>
-
-    <p class="ou">Você também pode entrar com:</p>
-
-    <div id="opcoes-de-login">
-        <a href="#" class="botao-facebook">
-            <img src="../img/icone-facebook.png" alt="Facebook">
+    <!-- BARRA DO TOPO -->
+    <header class="barra-simples barra-roxa">
+        <a href="./index.html" class="icone-barra" aria-label="Página inicial">
+            <img src="../img/icone-home.png" alt="">
         </a>
-        ou
-        <a href="#" class="botao-google">
-            <img src="../img/icone-google.png" alt="Google">
-        </a>
-    </div>
+    </header>
 
-    <div class="fazer-cadastro">
-        <p >Não tem login? 
-            <a href="../html/cadastro.html">Cadastre-se!</a>
-        </p>
-    </div>
+    <main class="pagina-conta">
+        <div class="card-conta">
 
-    <footer>
-        <div class="container-cartao">
-            <img src="../img/cartao-roxo.png" class="cartao-roxo" alt="foto de cartão roxo com raio amarelo no canto superior esquerdo">
-            <div id="info-footer">
-                <div class="info">
-                    <h2>FALE CONOSCO</h2> 
-                    <h3>(21) 1234-5678</h3>
+            <img src="../img/icone-usuario.png" alt="" class="icone-conta">
+            <h1>Entrar</h1>
+
+            <form id="form-login">
+                <div class="campo-pilula">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
                 </div>
-                <div class="info">
-                    <h2>CENTRAL DE ATENDIMENTO</h2> 
-                    <h3>Segunda a Sexta: 8h às 18h</h3>
+                <div class="campo-pilula">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required>
                 </div>
-                <div class="info">
-                    <h2>NOSSAS REDES SOCIAIS</h2>
-                    
-                    <div class="redes">
-                        <h3>INSTAGRAM: @driplabswag_</h3>
-                        <h3>FACEBOOK: driplabswag01</h3>
-                    </div>
+
+                <button type="submit" class="botao botao-branco">Entrar</button>
+            </form>
+
+            <p class="troca-formulario">
+                Não tem conta? <a href="./cadastro.html" id="link-trocar">Cadastre-se!</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <span class="raio" aria-hidden="true">⚡</span>
+
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
+
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
+
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
                 </div>
             </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
         </div>
     </footer>
-    
+
     <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/login.js"></script>
+
 </body>
 </html>

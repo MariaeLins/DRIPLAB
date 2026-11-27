@@ -1,102 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <title>Moletons | DripLab</title>
 </head>
 
-<body id="pagina-moletons">
+<body id="pagina-acessorios">
 
-    <div id="container-home">
-        <h3>ENTRE EM CONTATO CONOSCO!</h3>
+    <!-- BARRA DE ANÚNCIO (o texto e a cor mudam pelo index.js) -->
+    <div class="barra-anuncio">
+        <p id="texto-rotativo">ENTRE EM CONTATO CONOSCO!</p>
     </div>
 
-    <header id="cabecalho-home">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="cabecalho-icones">
+            <a href="https://gb-rodrigues.itch.io/drip-lab" class="icone-botao" target="_blank" rel="noopener" aria-label="Jogo DripLab">
+                <img src="../img/icone-jogo.png" alt="">
+            </a>
 
-        <div class="icones-superiores">
+            <a href="./index.html" class="logo">
+                <img src="../img/DripLab_Logo.webp" alt="DripLab - página inicial">
+            </a>
 
-            <div class="jogo-container">
-                <a href="https://gb-rodrigues.itch.io/drip-lab" class="botao-jogo">
-                    <img src="../img/icone-jogo.png" alt="Jogo">
-                </a>
-            </div>
+            <div class="atalhos">
+                <button class="icone-botao" id="abrir-pesquisa" type="button" aria-label="Pesquisar">
+                    <img src="../img/icone-pesquisa.png" alt="">
+                </button>
 
-            <div class="atalhos-direita">
-
-                <div class="pesquisa-container">
-                    <button class="botao-lupa" id="abrir-pesquisa" type="button">
-                        <img src="../img/icone-pesquisa.png" alt="Pesquisar">
-                    </button>
-                </div>
-
-                <a href="./perfil.html" class="botao-perfil">
-                    <img src="../img/icone-perfil-home.png" alt="Meu perfil">
+                <a href="./perfil.html" class="icone-botao" id="link-perfil" aria-label="Meu perfil">
+                    <img src="../img/icone-perfil-home.png" alt="">
                 </a>
 
-                <a href="./carrinho.html" class="botao-carrinho">
-                    <img src="../img/icone-carrinho.png" alt="Carrinho">
+                <a href="./carrinho.html" class="icone-botao" aria-label="Carrinho">
+                    <img src="../img/icone-carrinho.png" alt="">
+                    <span class="contador-carrinho" id="contador-carrinho"></span>
                 </a>
-
             </div>
         </div>
 
-        <div class="logo-home">
-            <img src="../img/DripLab_Logo.gif" alt="Logo DripLab" width="600">
-        </div>
-
-        <nav id="menu">
-            <ul>
-                <li><a href="./index.html">INÍCIO</a></li>
-                <li><a href="./pecas.html">CAMISAS</a></li>
-                <li><a href="./moletons.html">MOLETONS</a></li>
-                <li><a href="./novidades.html">NOVIDADES</a></li>
-            </ul>
+        <nav class="menu" id="menu">
+                <a href="./index.html#drip">Você e seu Drip</a>
+                <a href="./parceria.html">Parcerias</a>
+                <a href="./index.html#sobre">Sobre a marca</a>
+                <a href="./novidades.html">Novidades</a>
         </nav>
-
     </header>
 
+    <!-- JANELA DE PESQUISA (Figma 'Frame 15') -->
     <div id="janela-pesquisa">
-
         <div class="conteudo-pesquisa">
 
             <form id="form-pesquisa">
-
-                <input
-                    type="text"
-                    id="campo-pesquisa"
-                    placeholder="Pesquisar swag..."
-                >
-
-                <button type="submit" class="botao-enviar">⌕</button>
-
+                <input type="text" id="campo-pesquisa" placeholder="O que você procura?" autocomplete="off">
+                <button type="submit" class="botao-enviar" aria-label="Buscar">→</button>
             </form>
 
-            <section class="pesquisas-recentes">
-                <p>Produtos vistos recentemente</p>
+            <div class="pesquisas-recentes">
+                <p>Pesquisas recentes:</p>
                 <div class="itens-recentes" id="itens-recentes"></div>
-            </section>
+            </div>
 
-            <section class="resultados-pesquisa" id="resultados-pesquisa" style="display:none">
-                <p class="titulo-resultados">Resultados da pesquisa</p>
+            <div class="resultados-pesquisa" id="resultados-pesquisa">
+                <p class="titulo-resultados">Resultados da pesquisa:</p>
                 <div class="lista-resultados" id="lista-resultados"></div>
-            </section>
+            </div>
 
         </div>
-
     </div>
 
-    <main id="conteudo-moletons">
+    <main id="conteudo-acessorios" class="secao-pecas">
+        <div class="container">
 
-        <h1 class="titulo-categoria">MOLETONS DRIPLAB</h1>
+            <h1 class="titulo-secao">Moletons DripLab</h1>
 
-        <section class="galeria-moletons" id="lista-moletons"></section>
+            <!-- Os produtos são carregados da página inicial pelo catalogo.js -->
+            <section class="galeria-acessorios" id="lista-acessorios"></section>
 
+        </div>
     </main>
 
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <span class="raio" aria-hidden="true">⚡</span>
+
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
+
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
+
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
+                </div>
+            </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/index.js"></script>
     <script src="../js/catalogo.js"></script>
 

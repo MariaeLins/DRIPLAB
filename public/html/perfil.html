@@ -1,96 +1,128 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <title>Perfil | DripLab</title>
 </head>
+
 <body id="perfil">
-    <div id="container-principal">
-        <header id="cabecalho-perfil">
-            <div class="home">
-                <a href="../html/index.html" class="botao-home">
-                    <img src="../img/icone-home.png" alt="Home">
+
+
+    <main class="moldura-perfil">
+        <div class="conteudo-perfil">
+
+            <header class="barra-simples barra-rosa barra-interna">
+                <a href="./index.html" class="icone-barra" aria-label="Página inicial">
+                    <img src="../img/icone-home.png" alt="">
                 </a>
+            </header>
+
+            <div class="perfil-centro">
+
+                <label for="input-foto-perfil" class="foto-perfil-label" title="Alterar foto">
+                    <img id="imagem-perfil" src="../img/sua-foto.png" alt="Foto do perfil">
+                </label>
+                <input type="file" id="input-foto-perfil" accept="image/*" hidden>
+
+                <p class="nome-destaque" id="perfil-nome-destaque">Olá!</p>
+
+                <span class="selo-cinza">Seus dados</span>
+
+                <div class="campo-pilula">
+                    <span>Nome completo</span>
+                    <p id="perfil-nome"></p>
+                </div>
+
+                <div class="campo-pilula">
+                    <span>E-mail</span>
+                    <p id="perfil-email"></p>
+                </div>
+
+                <div class="campo-pilula">
+                    <span>Telefone</span>
+                    <p id="perfil-telefone"></p>
+                </div>
+
+                <span class="selo-cinza">Endereço de entrega</span>
+                <p class="dica">Clique no campo para editar.</p>
+
+                <div class="campo-pilula">
+                    <label for="perfil-cep">CEP</label>
+                    <input type="text" id="perfil-cep" maxlength="9" readonly>
+                </div>
+
+                <div class="campo-pilula">
+                    <label for="perfil-endereco">Endereço</label>
+                    <input type="text" id="perfil-endereco" readonly>
+                </div>
+
+                <button type="button" id="salvar-endereco" class="botao botao-branco">
+                    Salvar endereço
+                </button>
+
+                <span class="selo-cinza">Meus pedidos</span>
+
+                <div class="lista-pedidos" id="lista-pedidos">
+                    <p class="vazio">Carregando...</p>
+                </div>
+
+                <div class="perfil-botoes">
+                    <button type="button" id="botao-sair" class="botao botao-branco">
+                        Sair da conta
+                    </button>
+
+                    <button type="button" id="botao-deletar-conta" class="botao botao-contorno-rosa">
+                        Deletar conta
+                    </button>
+                </div>
+
             </div>
-        </header>
-
-        <div class="sua-foto">
-            <label for="input-foto-perfil" class="foto-perfil-label">
-                <img
-                    id="imagem-perfil"
-                    src="../img/sua-foto.png"
-                    alt="Foto do perfil"
-                >
-                <span>Alterar foto</span>
-            </label>
-
-            <input
-                type="file"
-                id="input-foto-perfil"
-                accept="image/*"
-                hidden
-            >
         </div>
+    </main>
 
-        <p class="seus-dados">SEUS DADOS</p>
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
 
-        <p class="info-perfil">
-            Nome: <span id="perfil-nome"></span>
-        </p>
+            <span class="raio" aria-hidden="true">⚡</span>
 
-        <p class="info-perfil">
-            E-mail: <span id="perfil-email"></span>
-        </p>
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
 
-        <p class="info-perfil">
-            Telefone: <span id="perfil-telefone"></span>
-        </p>
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
 
-        <p class="info-perfil">
-            CEP: <input type="text" id="perfil-cep" readonly>
-        </p>
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
 
-        <p class="info-perfil">
-            Endereço: <input type="text" id="perfil-endereco" readonly>
-        </p>
-
-        <button type="button" id="salvar-endereco">
-            SALVAR
-        </button>
-
-        <button type="button" id="botao-sair">
-            SAIR DA CONTA
-        </button>
-
-        <button type="button" id="botao-deletar-conta">
-            DELETAR CONTA
-        </button>
-
-        <footer>
-            <div class="links-pag">
-                <a href="../html/cadastro.html">Cadastro</a>
-                <a href="../html/carrinho.html">Meu Carrinho</a>
-                <a href="../html/index.html">Peças Drip</a> 
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
+                </div>
             </div>
 
-            <div class="contato">
-                <h2>Fale Conosco</h2> 
-                <p>(21) 1234-5678
-                </p>
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
+        </div>
+    </footer>
 
-                <h2>Central de Atendimento</h2>
-                <p>Segunda a Sexta: 8h às 18h</p>
-
-                <h2>Nossas Redes Sociais</h2> 
-                <p>Instagram: @driplabswag_ 
-                <p>Facebook: driplabswag01</p>
-            </div>
-        </footer>
-    </div>
-    
     <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/perfil.js"></script>
+
 </body>
 </html>

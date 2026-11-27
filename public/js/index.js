@@ -46,6 +46,7 @@ const textos = [
     "SEJA QUEM VOCÊ É CONOSCO!"
 ];
 
+// Cores da paleta do Figma (preto, rosa, roxo e verde-limão)
 const cores = [
     "#000000",
     "#EB238B",

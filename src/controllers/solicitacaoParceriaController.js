@@ -1,3 +1,6 @@
+
+const nodemailer = require('nodemailer');
+
 const {
     cadastrarSolicitacao,
     listarSolicitacoes,
@@ -5,6 +8,15 @@ const {
     atualizarStatus,
     excluirSolicitacao
 } = require('../services/solicitacaoParceriaService');
+
+// Configuração do envio de e-mail
+const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+        user: process.env.EMAIL_REMETENTE,
+        pass: process.env.EMAIL_SENHA
+    }
+});
 
 // Cadastrar solicitação
 async function cadastrar(req, res) {
@@ -25,16 +37,41 @@ async function cadastrar(req, res) {
             mensagem
         });
 
+        // Enviar e-mail (só se as variáveis de e-mail estiverem no .env).
+        // Se o envio falhar, a solicitação continua salva no banco.
+        if (process.env.EMAIL_REMETENTE && process.env.EMAIL_SENHA) {
+            try {
+                await transporter.sendMail({
+                    from: process.env.EMAIL_REMETENTE,
+                    to: process.env.EMAIL_DESTINO || process.env.EMAIL_REMETENTE,
+                    replyTo: email,
+                    subject: 'Nova solicitação de parceria - DripLab',
+                    text: `
+Nova solicitação de parceria!
+
+Nome: ${nome}
+E-mail: ${email}
+Telefone: ${telefone}
+
+Mensagem:
+${mensagem}
+                    `
+                });
+            } catch (erroEmail) {
+                console.error('Solicitação salva, mas o e-mail não foi enviado:', erroEmail.message);
+            }
+        }
+
         return res.status(201).json({
             mensagem: 'Solicitação enviada com sucesso!',
             solicitacao
         });
 
     } catch (erro) {
-        console.error('Erro ao cadastrar solicitação:', erro);
+        console.error('Erro ao enviar solicitação:', erro);
 
         return res.status(500).json({
-            mensagem: 'Erro ao cadastrar solicitação',
+            mensagem: 'Erro ao enviar solicitação',
             erro: erro.message
         });
     }

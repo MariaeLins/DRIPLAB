@@ -13,10 +13,24 @@ async function requisicaoAPI(endpoint, opcoes = {}) {
         headers.Authorization = `Bearer ${token}`;
     }
 
-    const resposta = await fetch(`${API_URL}${endpoint}`, {
-        ...opcoes,
-        headers
-    });
+    let resposta;
+
+    try {
+        resposta = await fetch(`${API_URL}${endpoint}`, {
+            ...opcoes,
+            headers
+        });
+    } catch {
+        throw new Error(
+            'Não foi possível conectar ao servidor. Verifique se a API está rodando (npm start).'
+        );
+    }
+
+    // Token vencido ou inválido: desloga o usuário
+    if (resposta.status === 401 && token) {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('cliente');
+    }
 
     const textoResposta = await resposta.text();
 
@@ -31,7 +45,9 @@ async function requisicaoAPI(endpoint, opcoes = {}) {
 
     if (!resposta.ok) {
         throw new Error(
-            resultado.mensagem || 'Erro ao comunicar com o servidor'
+            resultado.erro
+                ? `${resultado.mensagem}: ${resultado.erro}`
+                : resultado.mensagem || 'Erro ao comunicar com o servidor'
         );
     }
 

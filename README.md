@@ -47,3 +47,15 @@ Vscode, HTML5, CSS3, JavaScript, Node.js, Express, MySQL, Sequelize, JSON Web To
 
 
 Link do site publicado e funcionando:
+
+
+
+Como rodar o projeto:
+
+1. Instale as dependências: npm install
+2. No MySQL Workbench, rode o arquivo public/sql/driplab.sql (cria o banco e já cadastra os produtos).
+3. Copie o arquivo .env.example para .env e preencha com o usuário e a senha do seu MySQL.
+4. Inicie o servidor: npm start
+5. Abra no navegador: http://localhost:3000
+
+(O site também funciona pelo Live Server, desde que o servidor esteja rodando com npm start.)

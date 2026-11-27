@@ -1,390 +1,371 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <title>DripLab</title>
 </head>
 
 <body id="home">
 
-    <div id="container-home">
-        <h3 id="texto-rotativo">ENTRE EM CONTATO CONOSCO!</h3>
+    <!-- BARRA DE ANÚNCIO (o texto e a cor mudam pelo index.js) -->
+    <div class="barra-anuncio">
+        <p id="texto-rotativo">ENTRE EM CONTATO CONOSCO!</p>
     </div>
 
-    <header id="cabecalho-home">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="cabecalho-icones">
+            <a href="https://gb-rodrigues.itch.io/drip-lab" class="icone-botao" target="_blank" rel="noopener" aria-label="Jogo DripLab">
+                <img src="../img/icone-jogo.png" alt="">
+            </a>
 
-        <div class="icones-superiores">
+            <a href="./index.html" class="logo">
+                <img src="../img/DripLab_Logo.webp" alt="DripLab - página inicial">
+            </a>
 
-            <div class="jogo-container">
-                <a href="https://gb-rodrigues.itch.io/drip-lab" class="botao-jogo">
-                    <img src="../img/icone-jogo.png" alt="Jogo">
-                </a>
-            </div>
+            <div class="atalhos">
+                <button class="icone-botao" id="abrir-pesquisa" type="button" aria-label="Pesquisar">
+                    <img src="../img/icone-pesquisa.png" alt="">
+                </button>
 
-            <div class="atalhos-direita">
-
-                <div class="pesquisa-container">
-                    <button class="botao-lupa" id="abrir-pesquisa" type="button">
-                        <img src="../img/icone-pesquisa.png" alt="Pesquisar">
-                    </button>
-                </div>
-
-                <div class="meu-perfil-container">
-                    <a href="../html/perfil.html" class="botao-perfil">
-                        <img src="../img/icone-perfil-home.png" alt="Meu perfil">
-                    </a>
-                </div>
-
-                <a href="./carrinho.html" class="botao-carrinho">
-                    <img src="../img/icone-carrinho.png" alt="Carrinho">
+                <a href="./perfil.html" class="icone-botao" id="link-perfil" aria-label="Meu perfil">
+                    <img src="../img/icone-perfil-home.png" alt="">
                 </a>
 
+                <a href="./carrinho.html" class="icone-botao" aria-label="Carrinho">
+                    <img src="../img/icone-carrinho.png" alt="">
+                    <span class="contador-carrinho" id="contador-carrinho"></span>
+                </a>
             </div>
         </div>
 
-        <div class="logo-home">
-            <img src="../img/DripLab_Logo.gif" alt="Logo DripLab" width="600">
-        </div>
-
-        <nav id="menu">
-            <ul>
-                <li><a href="#drip">VOCÊ E SEU DRIP</a></li>
-                <li><a href="./parceria.html">PARCERIAS</a></li>
-                <li><a href="#sobre">SOBRE A MARCA</a></li>
-                <li><a href="./novidades.html">NOVIDADES</a></li>
-            </ul>
+        <nav class="menu" id="menu">
+                <a href="./index.html#drip">Você e seu Drip</a>
+                <a href="./parceria.html">Parcerias</a>
+                <a href="./index.html#sobre">Sobre a marca</a>
+                <a href="./novidades.html">Novidades</a>
         </nav>
-
     </header>
 
-    <!-- JANELA DE PESQUISA -->
-
+    <!-- JANELA DE PESQUISA (Figma 'Frame 15') -->
     <div id="janela-pesquisa">
-
         <div class="conteudo-pesquisa">
 
             <form id="form-pesquisa">
-
-                <input
-                    type="text"
-                    id="campo-pesquisa"
-                    placeholder="O que você procura?"
-                >
-
-                <button type="submit" class="botao-enviar">
-                    →
-                </button>
-
+                <input type="text" id="campo-pesquisa" placeholder="O que você procura?" autocomplete="off">
+                <button type="submit" class="botao-enviar" aria-label="Buscar">→</button>
             </form>
 
             <div class="pesquisas-recentes">
-
-                <p>Produtos vistos recentemente:</p>
-
+                <p>Pesquisas recentes:</p>
                 <div class="itens-recentes" id="itens-recentes"></div>
-
             </div>
 
             <div class="resultados-pesquisa" id="resultados-pesquisa">
-
                 <p class="titulo-resultados">Resultados da pesquisa:</p>
-
                 <div class="lista-resultados" id="lista-resultados"></div>
-
             </div>
 
         </div>
-
     </div>
 
-
-<!-- GALERIA DE MOLETONS -->
-
-<h2 id="drip">MOLETONS DRIPLAB</h2>
-
-<div class="galeria-moletons">
-
-    <!-- MOLETOM BRANCO -->
-    <div class="card-produto" data-id="moletom-branco">
-
-        <div class="imagem-produto">
-            <img src="../img/produtos/moletombranco.png" alt="Moletom Branco DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Moletom Branco DripLab</h3>
-
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Branco</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-
-    </div>
-
-    <!-- MOLETOM PRETO -->
-    <div class="card-produto" data-id="moletom-preto">
-
-        <div class="imagem-produto">
-            <img src="../img/produtos/moletompreto.png" alt="Moletom Preto DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Moletom Preto DripLab</h3>
-
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Preto</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-
-    </div>
-
-    <!-- MOLETOM ROSA -->
-    <div class="card-produto" data-id="moletom-rosa">
-
-        <div class="imagem-produto">
-            <img src="../img/produtos/moletomrosa.png" alt="Moletom Rosa DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Moletom Rosa DripLab</h3>
-
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Rosa</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-
-    </div>
-
-    <!-- MOLETOM ROXO -->
-    <div class="card-produto" data-id="moletom-roxo">
-
-        <div class="imagem-produto">
-            <img src="../img/produtos/moletomroxo.png" alt="Moletom Roxo DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Moletom Roxo DripLab</h3>
-
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Roxo</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- GALERIA DE CAMISAS -->
-
-<h2 id="drip">CAMISAS DRIPLAB</h2>
-
-<div class="galeria-pecas">
-
-    <!-- CAMISA AZUL -->
-    <div class="card-produto" data-id="camiseta-azul">
-        <div class="imagem-produto">
-            <img src="	../img/produtos/camisaazul.png" alt="Camiseta Azul DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Camiseta Azul DripLab</h3>
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Azul</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-    </div>
-
-    <!-- CAMISA BRANCA -->
-    <div class="card-produto" data-id="camiseta-branca">
-        <div class="imagem-produto">
-            <img src="../img/produtos/camisabranca.png" alt="Camiseta Branca DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Camiseta Branca DripLab</h3>
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Branco</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-    </div>
-
-    <!-- CAMISA CINZA -->
-    <div class="card-produto" data-id="camiseta-cinza">
-        <div class="imagem-produto">
-            <img src="../img/produtos/camisacinza.png" alt="Camiseta Cinza DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Camiseta Cinza DripLab</h3>
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Cinza</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-    </div>
-
-    <!-- CAMISA PRETA -->
-    <div class="card-produto" data-id="camiseta-preta">
-        <div class="imagem-produto">
-            <img src="../img/produtos/camisapreta.png" alt="Camiseta Preta DripLab">
-        </div>
-
-        <div class="info-produto">
-            <h3>Camiseta Preta DripLab</h3>
-            <p class="preco-produto">R$ 99,90</p>
-
-            <label>Tamanho:</label>
-            <select class="opcao-tamanho">
-                <option>P</option>
-                <option>M</option>
-                <option>G</option>
-            </select>
-
-            <label>Cor:</label>
-            <select class="opcao-cor">
-                <option>Preto</option>
-            </select>
-
-            <button class="botao-detalhes" type="button">
-                VER PRODUTO
-            </button>
-        </div>
-    </div>
-
-</div>
-
-
-    <section id="sobre">
-
-        <div id="quem-somos-nos">
-
-            <div id="info-quem-somos">
-
-                <h2>QUEM SOMOS NÓS?</h2>
-
-                <p>
-                    Somos uma loja de roupas estilo “street wear” voltadas para pessoas que queiram se reinventar e se expressar como pessoa por meio de seu estilo e não necessariamente têm condições financeiras para fazê-lo.
-
-                    <br>Essa iniciativa existe porque os criadores da marca acreditam que se vestir bem e para além disso, se identificar inteiramente com o que veste, é um direito universal.
-
-                    <br>Queremos que todas as pessoas possam se vestir do jeito que querem, fazendo com que o fator renda não seja um empecilho.
-
-                    <br>E para além disso, uma marca que atenda a todos os estilos e que seja de fácil acesso para todas as pessoas que desejam consumi-las é e será sempre o nosso diferencial.
-                </p>
+    <main>
+
+        <!-- PEÇAS DRIP LAB -->
+        <section class="secao-pecas" id="drip">
+            <div class="container">
+
+                <h2 class="titulo-secao">Moletons DripLab</h2>
+
+                <div class="galeria-acessorios">
+                <!-- MOLETOM BRANCO DRIPLAB -->
+                <div class="card-produto" data-id="moletom-branco">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/moletombranco.jpg" alt="Moletom Branco DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Moletom Branco DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Branco</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- MOLETOM PRETO DRIPLAB -->
+                <div class="card-produto" data-id="moletom-preto">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/moletompreto.jpg" alt="Moletom Preto DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Moletom Preto DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Preto</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- MOLETOM ROSA DRIPLAB -->
+                <div class="card-produto" data-id="moletom-rosa">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/moletomrosa.jpg" alt="Moletom Rosa DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Moletom Rosa DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Rosa</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- MOLETOM ROXO DRIPLAB -->
+                <div class="card-produto" data-id="moletom-roxo">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/moletomroxo.jpg" alt="Moletom Roxo DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Moletom Roxo DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Roxo</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                </div>
+
+                <a href="./moletons.html" class="link-ver-todos">Ver todos os moletons →</a>
+
+                <h2 class="titulo-secao">Camisas DripLab</h2>
+
+                <div class="galeria-pecas">
+                <!-- CAMISETA AZUL DRIPLAB -->
+                <div class="card-produto" data-id="camiseta-azul">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/camisaazul.jpg" alt="Camiseta Azul DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Camiseta Azul DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Azul</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- CAMISETA BRANCA DRIPLAB -->
+                <div class="card-produto" data-id="camiseta-branca">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/camisabranca.jpg" alt="Camiseta Branca DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Camiseta Branca DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Branco</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- CAMISETA CINZA DRIPLAB -->
+                <div class="card-produto" data-id="camiseta-cinza">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/camisacinza.jpg" alt="Camiseta Cinza DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Camiseta Cinza DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Cinza</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                <!-- CAMISETA PRETA DRIPLAB -->
+                <div class="card-produto" data-id="camiseta-preta">
+                    <div class="imagem-produto">
+                        <img src="../img/produtos/camisapreta.jpg" alt="Camiseta Preta DripLab" loading="lazy">
+                    </div>
+
+                    <div class="info-produto">
+                        <h3>Camiseta Preta DripLab</h3>
+                        <p class="preco-produto">R$ 99,90</p>
+
+                        <!-- Opções usadas na página do produto (ficam escondidas no card) -->
+                        <label>Tamanho:</label>
+                        <select class="opcao-tamanho">
+                            <option>P</option>
+                            <option>M</option>
+                            <option>G</option>
+                        </select>
+
+                        <label>Cor:</label>
+                        <select class="opcao-cor">
+                            <option>Preto</option>
+                        </select>
+
+                        <button class="botao-detalhes" type="button">VER PRODUTO</button>
+                    </div>
+                </div>
+                </div>
+
+                <a href="./pecas.html" class="link-ver-todos">Ver todas as camisas →</a>
+
+            </div>
+        </section>
+
+        <!-- QUEM SOMOS NÓS? -->
+        <section class="sobre" id="sobre">
+            <div class="container sobre-conteudo">
+
+                <h2>Quem somos nós?</h2>
+
+                <div class="sobre-texto">
+                    <p>Somos uma loja de roupas estilo streetwear voltada para pessoas que querem se reinventar e se expressar por meio do seu estilo, mas que nem sempre têm condições financeiras para isso.</p>
+                    <p>Essa iniciativa existe porque acreditamos que se vestir bem, e se identificar com o que se veste, é um direito universal.</p>
+                    <p>Queremos que todas as pessoas possam se vestir do jeito que querem, sem que a renda seja um empecilho. Uma marca que atenda a todos os estilos e seja de fácil acesso é, e sempre será, o nosso diferencial.</p>
+                </div>
 
             </div>
 
-            <p class="email-home">
-                <img src="../img/icone-carta.png" alt="Ícone de carta">
-                driplabswag01@gmail.com
-            </p>
+            <div class="container">
+                <a href="mailto:driplabswag01@gmail.com" class="email-contato">
+                    <img src="../img/icone-carta.png" alt="">
+                    driplabswag01@gmail.com
+                </a>
+            </div>
+        </section>
 
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <span class="raio" aria-hidden="true">⚡</span>
+
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
+
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
+
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
+                </div>
+            </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
         </div>
+    </footer>
 
-    </section>
-
+    <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/index.js"></script>
     <script src="../js/catalogo.js"></script>
 

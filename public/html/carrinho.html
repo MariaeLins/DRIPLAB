@@ -1,41 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
-
     <title>Carrinho | DripLab</title>
 </head>
 
 <body id="carrinho">
 
-    <main class="container-carrinho">
+    <!-- BARRA DO TOPO -->
+    <header class="barra-simples barra-roxa">
+        <a href="./index.html" class="icone-barra" aria-label="Voltar para a loja">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        </a>
+    </header>
 
-        <header class="topo-carrinho">
-            <a href="./index.html" class="voltar-carrinho">
-                <img src="../img/icone-home.png" alt="Voltar para a página inicial">
-            </a>
-            <h2>MEU CARRINHO</h2>
-        </header>
+    <main class="container">
 
-        <section id="lista-carrinho"></section>
+        <h1 class="titulo-secao" id="titulo-carrinho">Meu carrinho</h1>
 
-        <p id="mensagem-carrinho">
-            SEU CARRINHO ESTÁ VAZIO.
-        </p>
+        <div class="pagina-carrinho" id="area-carrinho">
 
-        <div id="resumo-carrinho">
-            <h3>Total: <span id="total-carrinho">R$ 0,00</span></h3>
+            <section>
+                <div id="lista-carrinho"></div>
 
-            <button type="button" id="botao-comprar">
-                FINALIZAR COMPRA
-            </button>
+                <div id="mensagem-carrinho">
+                    <img src="../img/icone-meucarrinho.png" alt="" class="icone-vazio">
+                    <p>Seu carrinho está vazio.</p>
+                    <a href="./index.html#drip" class="botao botao-rosa">Ver peças</a>
+                </div>
+            </section>
+
+            <!-- RESUMO E FINALIZAÇÃO -->
+            <aside id="resumo-carrinho">
+                <h2>Resumo do pedido</h2>
+
+                <div class="campo">
+                    <label for="checkout-cep">CEP</label>
+                    <input type="text" id="checkout-cep" placeholder="00000-000" maxlength="9">
+                </div>
+
+                <div class="campo">
+                    <label for="checkout-endereco">Endereço de entrega</label>
+                    <input type="text" id="checkout-endereco" placeholder="Rua, número, bairro">
+                </div>
+
+                <div class="campo">
+                    <label for="checkout-pagamento">Forma de pagamento</label>
+                    <select id="checkout-pagamento">
+                        <option value="Pix">Pix</option>
+                        <option value="Cartão de crédito">Cartão de crédito</option>
+                        <option value="Boleto">Boleto</option>
+                    </select>
+                </div>
+
+                <div class="linha-total">
+                    <strong>Total</strong>
+                    <span id="total-carrinho">R$ 0,00</span>
+                </div>
+
+                <button type="button" id="botao-comprar" class="botao botao-rosa botao-largo">
+                    Finalizar compra
+                </button>
+
+                <p class="dica" id="aviso-login"></p>
+            </aside>
+
         </div>
+
+        <!-- Aparece depois que o pedido é feito -->
+        <div id="pedido-confirmado" class="pedido-confirmado" hidden>
+            <div class="check">✓</div>
+            <h2>Pedido realizado!</h2>
+            <p id="texto-pedido-confirmado"></p>
+            <a href="./perfil.html" class="botao botao-branco">Acompanhar meus pedidos</a>
+        </div>
+
     </main>
 
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <span class="raio" aria-hidden="true">⚡</span>
+
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
+
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
+
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
+                </div>
+            </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/carrinho.js"></script>
 
 </body>

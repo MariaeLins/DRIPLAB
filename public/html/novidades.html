@@ -1,53 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
-
     <title>Novidades | DripLab</title>
 </head>
 
 <body id="novidades">
 
-    <a href="./index.html" class="home-novidades">
-        <img src="../img/icone-home.png" alt="Voltar para a página inicial">
-    </a>
+    <!-- BARRA DO TOPO -->
+    <header class="barra-simples barra-rosa">
+        <a href="./index.html" class="icone-barra" aria-label="Página inicial">
+            <img src="../img/icone-home.png" alt="">
+        </a>
+    </header>
 
     <main class="pagina-novidades">
-        <section class="novidade">
-            <div class="titulo-novidade">
-                <h1>NOVA COLEÇÃO</h1>
-            </div>
 
-            <p>
-                A coleção VOCÊ e Seu Drip já está disponível!
-            </p>
-        </section>
+        <a href="./index.html#drip" class="novidade">
+            <span class="caixa-cinza">Nova coleção</span>
+            <p>A coleção VOCÊ e Seu Drip já está disponível!</p>
+        </a>
 
-        <section class="novidade">
-            <div class="titulo-novidade">
-                <h2>40% OFF</h2>
-            </div>
+        <a href="./index.html#drip" class="novidade">
+            <span class="caixa-cinza">40% OFF</span>
+            <p>A Drip Lab está oferecendo descontos e promoções para clientes!</p>
+        </a>
 
-            <p>
-                A Drip Lab está oferecendo descontos e promoções para clientes!
-            </p>
-        </section>
-
-        <section class="novidade">
-            <div class="titulo-novidade">
-                <h2>NOSSO JOGO ESTÁ<br>NAS PLATAFORMAS!</h2>
-            </div>
-
-            <p>
-                O jogo Drip Lab já está disponível! Venha conhecê-lo!
-            </p>
-        </section>
+        <a href="https://gb-rodrigues.itch.io/drip-lab" class="novidade" target="_blank" rel="noopener">
+            <span class="caixa-cinza caixa-menor">Nosso jogo está nas plataformas!</span>
+            <p>O jogo Drip Lab já está disponível! Venha conhecê-lo!</p>
+        </a>
 
     </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+
+            <span class="raio" aria-hidden="true">⚡</span>
+
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
+
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
+
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
+                </div>
+            </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
 
 </body>
 </html>

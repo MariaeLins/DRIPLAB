@@ -1,69 +1,96 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <title>Parceria | DripLab</title>
 </head>
+
 <body id="parceria">
-    <nav id="menu-parceria">
-        <a href="./index.html"><img src="../img/icone-home.png" alt="icone de home"></a>
-        <a href="./perfil.html"><img src="../img/icone-perfil.png" alt="icone de perfil"></a>
-    </nav>
 
-    <h1 class="parceria">Quer se juntar a nós? Entre em contato!</h1>
+    <!-- BARRA DO TOPO -->
+    <header class="barra-simples barra-transparente">
+        <a href="./index.html" class="icone-barra" aria-label="Página inicial">
+            <img src="../img/icone-home.png" alt="">
+        </a>
+        <a href="./perfil.html" class="icone-barra" id="link-perfil" aria-label="Meu perfil">
+            <img src="../img/icone-perfil-home.png" alt="" class="icone-claro">
+        </a>
+    </header>
 
-    <form id="form-parceria">
-        <div class="campo">
-            <input type="text" id="nome" name="nome"
-            class="parceria" placeholder=" " required>
-            <label for="nome">Nome Completo</label>
+    <main class="pagina-parceria">
+        <div class="container-estreito">
+
+            <h1>Quer se juntar a nós? Entre em contato!</h1>
+
+            <form id="form-parceria">
+                <div class="campo-pilula">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="campo-pilula">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="campo-pilula">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+
+                <div class="campo-pilula campo-mensagem">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+                </div>
+
+                <button type="submit" class="botao botao-branco">Enviar</button>
+            </form>
+
+            <p id="mensagem-parceria" class="mensagem-sucesso"></p>
         </div>
+    </main>
 
-        <div class="campo">
-            <input type="email" id="email" name="email"
-            class="parceria" placeholder=" " required>
-            <label for="email">E-mail</label>
-        </div>
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
 
-        <div class="campo">
-            <input type="tel" id="telefone" name="telefone"
-            class="parceria" placeholder=" " required>
-            <label for="telefone">Telefone</label>
-        </div>
+            <span class="raio" aria-hidden="true">⚡</span>
 
-        <div class="campo">
-            <textarea id="mensagem" name="mensagem" class="parceria" placeholder=" " required></textarea>
-            <label for="mensagem">Mensagem</label>
-        </div>
+            <div class="rodape-grade">
+                <div>
+                    <h3>Fale conosco</h3>
+                    <p>(21) 1234-5678</p>
+                    <p><a href="mailto:driplabswag01@gmail.com">driplabswag01@gmail.com</a></p>
+                </div>
 
-        <button type="submit" class="botao-parceria">
-            Enviar
-        </button>
-    </form>
+                <div>
+                    <h3>Central de atendimento</h3>
+                    <p>Segunda a Sexta: 8h às 18h</p>
+                </div>
 
-    <footer>
-        <div id="info-parceria">
-            <div class="info-pa">
-                <h2>FALE CONOSCO</h2> 
-                <h3>(21) 1234-5678</h3>
-            </div>
-            <div class="info-pa">
-                <h2>CENTRAL DE ATENDIMENTO</h2> 
-                <h3>Segunda a Sexta: 8h às 18h</h3>
-            </div>
-            <div class="info-pa">
-                <h2>NOSSAS REDES SOCIAIS</h2>
-                
-                <div class="redes">
-                    <h3>INSTAGRAM: @driplabswag_</h3>
-                    <h3>FACEBOOK: driplabswag01</h3>
+                <div>
+                    <h3>Nossas redes</h3>
+                    <p>Instagram: @driplabswag_</p>
+                    <p>Facebook: driplabswag01</p>
+                </div>
+
+                <div>
+                    <h3>Navegue</h3>
+                    <p><a href="./index.html#drip">Peças Drip</a></p>
+                    <p><a href="./carrinho.html">Meu carrinho</a></p>
+                    <p><a href="./cadastro.html">Cadastro</a></p>
                 </div>
             </div>
+
+            <p class="rodape-final">© 2026 DripLab. Todos os direitos reservados.</p>
         </div>
     </footer>
 
+    <script src="../js/api.js"></script>
+    <script src="../js/comum.js"></script>
     <script src="../js/parceria.js"></script>
+
 </body>
 </html>

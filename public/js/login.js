@@ -1,6 +1,17 @@
 
 const formulario = document.getElementById("form-login");
 
+// Página para voltar depois do login (ex.: login.html?voltar=carrinho.html)
+const parametroVoltar = new URLSearchParams(location.search).get("voltar");
+const paginaDestino = /^[a-z]+\.html$/.test(parametroVoltar || "")
+    ? "./" + parametroVoltar
+    : "./index.html";
+
+// Mantém o "voltar" se a pessoa for para o cadastro
+if (parametroVoltar) {
+    document.getElementById("link-trocar").href += "?voltar=" + parametroVoltar;
+}
+
 formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -23,9 +34,9 @@ formulario.addEventListener("submit", async function(event) {
             JSON.stringify(resultado.cliente)
         );
 
-        window.location.href = "./index.html";
+        window.location.href = paginaDestino;
 
     } catch (erro) {
-        alert(erro.message);
+        mostrarAviso(erro.message, "erro");
     }
 });

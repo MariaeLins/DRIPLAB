@@ -7,9 +7,10 @@ const botaoSalvar = document.getElementById("salvar-endereco");
 const botaoSair = document.getElementById("botao-sair");
 
 if (!token) {
-    window.location.href = "./login.html";
+    window.location.href = "./login.html?voltar=perfil.html";
 } else {
     carregarPerfil();
+    carregarPedidos();
 }
 
 // CARREGAR DADOS DO CLIENTE
@@ -27,6 +28,9 @@ async function carregarPerfil() {
         document.getElementById("perfil-telefone").textContent =
             cliente.telefone || "Não informado";
 
+        document.getElementById("perfil-nome-destaque").textContent =
+            `Olá, ${(cliente.nome || "").split(" ")[0]}!`;
+
         campoCep.value = cliente.cep || "";
         campoEndereco.value = cliente.endereco || "";
 
@@ -36,7 +40,64 @@ async function carregarPerfil() {
         botaoSalvar.style.display = "none";
 
     } catch (erro) {
-        alert(erro.message);
+        // Token vencido: volta para o login
+        if (!sessionStorage.getItem("token")) {
+            window.location.href = "./login.html?voltar=perfil.html";
+            return;
+        }
+
+        mostrarAviso(erro.message, "erro");
+    }
+}
+
+// MEUS PEDIDOS (acompanhamento)
+
+async function carregarPedidos() {
+    const lista = document.getElementById("lista-pedidos");
+
+    try {
+        const pedidos = await requisicaoAPI("/pedidos");
+
+        if (pedidos.length === 0) {
+            lista.innerHTML = `<p class="vazio">Você ainda não fez nenhum pedido.</p>`;
+            return;
+        }
+
+        lista.innerHTML = "";
+
+        pedidos.forEach(pedido => {
+            const data = new Date(pedido.data_pedido).toLocaleDateString("pt-BR");
+
+            const total = Number(pedido.valor_total).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+            const itens = (pedido.ItemPedidos || []).map(item => {
+                const nomeProduto = item.VariacaoProduto && item.VariacaoProduto.Produto
+                    ? item.VariacaoProduto.Produto.nome
+                    : "Produto";
+                const tamanho = item.VariacaoProduto ? item.VariacaoProduto.tamanho : "";
+                return `${item.quantidade}x ${nomeProduto} (${tamanho})`;
+            }).join(", ");
+
+            const elemento = document.createElement("article");
+            elemento.className = "pedido";
+
+            elemento.innerHTML = `
+                <div class="pedido-topo">
+                    <strong>Pedido nº ${pedido.id_pedido}</strong>
+                    <span class="status">${pedido.status}</span>
+                </div>
+                <p>${data} · ${total}</p>
+                <p>${itens}</p>
+            `;
+
+            lista.appendChild(elemento);
+        });
+
+    } catch (erro) {
+        lista.innerHTML = `<p class="vazio">Não foi possível carregar seus pedidos.</p>`;
     }
 }
 
@@ -57,7 +118,7 @@ inputFotoPerfil.addEventListener("change", () => {
     if (!arquivo) return;
 
     if (!arquivo.type.startsWith("image/")) {
-        alert("Selecione um arquivo de imagem.");
+        mostrarAviso("Selecione um arquivo de imagem.", "erro");
         inputFotoPerfil.value = "";
         return;
     }
@@ -78,7 +139,7 @@ function habilitarEdicao(campo) {
     campo.readOnly = false;
     campo.focus();
 
-    botaoSalvar.style.display = "block";
+    botaoSalvar.style.display = "inline-flex";
 }
 
 campoCep.addEventListener("click", function () {
@@ -92,11 +153,11 @@ campoEndereco.addEventListener("click", function () {
 // MOSTRAR BOTÃO QUANDO HOUVER ALTERAÇÃO
 
 campoCep.addEventListener("input", function () {
-    botaoSalvar.style.display = "block";
+    botaoSalvar.style.display = "inline-flex";
 });
 
 campoEndereco.addEventListener("input", function () {
-    botaoSalvar.style.display = "block";
+    botaoSalvar.style.display = "inline-flex";
 });
 
 // SALVAR ENDEREÇO NO BANCO DE DADOS
@@ -116,12 +177,12 @@ botaoSalvar.addEventListener("click", async function () {
             })
         });
 
-        alert(resultado.mensagem || "Endereço atualizado com sucesso!");
+        mostrarAviso(resultado.mensagem || "Endereço atualizado com sucesso!");
 
         await carregarPerfil();
 
     } catch (erro) {
-        alert(erro.message);
+        mostrarAviso(erro.message, "erro");
     } finally {
         botaoSalvar.disabled = false;
     }
@@ -155,9 +216,12 @@ botaoDeletarConta.addEventListener("click", async () => {
         sessionStorage.removeItem("token");
         sessionStorage.removeItem("cliente");
 
-        alert("Sua conta foi excluída.");
-        window.location.href = "../html/index.html";
+        mostrarAviso("Sua conta foi excluída.");
+
+        setTimeout(() => {
+            window.location.href = "./index.html";
+        }, 1500);
     } catch (erro) {
-        alert(erro.message || "Não foi possível excluir sua conta.");
+        mostrarAviso(erro.message || "Não foi possível excluir sua conta.", "erro");
     }
 });

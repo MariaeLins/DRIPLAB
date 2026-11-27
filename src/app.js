@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const sequelize = require('./config/database');
 const clienteRoutes = require('./routes/clienteRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -17,6 +18,12 @@ const app = express();
 
 app.use(express.json());
 app.use(cors());
+
+// Serve o front-end (pasta public) pela própria API:
+// abra http://localhost:3000 no navegador
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.get('/', (req, res) => res.redirect('/html/index.html'));
+
 app.use(clienteRoutes);
 app.use(authRoutes);
 app.use(categoriaRoutes);
@@ -32,4 +39,17 @@ sequelize.authenticate()
     .then(() => console.log('Conectado ao banco de dados'))
     .catch(erro => console.error('Erro ao conectar:', erro));
 
-app.listen(3000, () => console.log('Servidor rodando na porta 3000'));
+app.listen(3000, (erro) => {
+    // No Express 5, se a porta não puder ser usada, o erro chega aqui
+    if (erro) {
+        if (erro.code === 'EADDRINUSE') {
+            console.error('A porta 3000 já está em uso. Feche o outro terminal que está rodando o servidor (Ctrl + C) e tente de novo.');
+        } else {
+            console.error('Erro ao iniciar o servidor:', erro);
+        }
+        return;
+    }
+
+    console.log('Servidor rodando na porta 3000');
+    console.log('Abra no navegador: http://localhost:3000');
+});

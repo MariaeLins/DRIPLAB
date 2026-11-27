@@ -1,47 +1,36 @@
-const formularioParceria = document.getElementById('form-parceria');
+/* ENVIO DO FORMULÁRIO DE PARCERIA */
 
-formularioParceria.addEventListener('submit', async function (evento) {
-    evento.preventDefault();
+const formParceria = document.getElementById("form-parceria");
+const mensagemParceria = document.getElementById("mensagem-parceria");
 
-    const nome = document.getElementById('nome').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const telefone = document.getElementById('telefone').value.trim();
-    const mensagem = document.getElementById('mensagem').value.trim();
+formParceria.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-    const botaoEnviar = formularioParceria.querySelector('button[type="submit"]');
+    const botaoEnviar = formParceria.querySelector("button[type='submit']");
 
-    botaoEnviar.disabled = true;
-    botaoEnviar.textContent = 'Enviando...';
+    const dados = {
+        nome: document.getElementById("nome").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        telefone: document.getElementById("telefone").value.trim(),
+        mensagem: document.getElementById("mensagem").value.trim()
+    };
 
     try {
-        const resposta = await fetch('http://localhost:3000/solicitacoes-parceria', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                nome,
-                email,
-                telefone,
-                mensagem
-            })
+        botaoEnviar.disabled = true;
+        botaoEnviar.textContent = "Enviando...";
+
+        await requisicaoAPI("/solicitacoes-parceria", {
+            method: "POST",
+            body: JSON.stringify(dados)
         });
 
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            throw new Error(resultado.mensagem || 'Não foi possível enviar a solicitação.');
-        }
-
-        alert('Solicitação enviada com sucesso!');
-        formularioParceria.reset();
+        formParceria.reset();
+        mensagemParceria.textContent = "Solicitação enviada! Em breve entraremos em contato.";
 
     } catch (erro) {
-        console.error('Erro ao enviar parceria:', erro);
-        alert('Não foi possível enviar a solicitação. Confira se o servidor está funcionando.');
-
+        mostrarAviso(erro.message, "erro");
     } finally {
         botaoEnviar.disabled = false;
-        botaoEnviar.textContent = 'Enviar';
+        botaoEnviar.textContent = "Enviar";
     }
 });

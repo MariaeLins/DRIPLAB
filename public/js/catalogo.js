@@ -2,8 +2,8 @@
 const CHAVE_RECENTES = "produtosRecentes";
 const CHAVE_PRODUTO_SELECIONADO = "produtoSelecionado";
 
-function obterProdutosDaPagina() {
-    return Array.from(document.querySelectorAll(".card-produto")).map((card, indice) => {
+function obterProdutosDaPagina(raiz = document) {
+    return Array.from(raiz.querySelectorAll(".card-produto")).map((card, indice) => {
 
         const imagem = card.querySelector(".imagem-produto img");
         const nome = card.querySelector(".info-produto h3");
@@ -22,8 +22,8 @@ function obterProdutosDaPagina() {
             nome: nome ? nome.textContent.trim() : "Produto DripLab",
             preco: preco ? preco.textContent.trim() : "",
             imagem: imagem ? imagem.getAttribute("src") : "",
-            descricao: `Conheça o ${nome ? nome.textContent.trim() : "produto DripLab"}. Uma peça da nossa coleção de ${card.closest(".galeria-moletons") ? "moletons" : "camisas"} streetwear.`,
-            categoria: card.closest(".galeria-moletons")
+            descricao: `Conheça o ${nome ? nome.textContent.trim() : "produto DripLab"}. Uma peça da nossa coleção de ${card.closest(".galeria-acessorios") ? "moletons" : "camisas"} streetwear.`,
+            categoria: card.closest(".galeria-acessorios")
                 ? "Moletom"
                 : "Camisa",
                 tamanhos,
@@ -178,11 +178,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
 
-    if (document.body.id === "pagina-moletons") {
+    if (document.body.id === "pagina-acessorios") {
         await carregarCatalogo(
             "./index.html",
-            ".galeria-moletons",
-            "#lista-moletons"
+            ".galeria-acessorios",
+            "#lista-acessorios"
         );
     }
 
@@ -205,11 +205,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     });
 
+    // A pesquisa sempre procura em TODOS os produtos da loja
+    // (os produtos ficam cadastrados no index.html)
+    let produtosPesquisa = produtos;
+
+    if (document.body.id !== "home") {
+        produtosPesquisa = await fetch("./index.html")
+            .then(resposta => resposta.text())
+            .then(html => obterProdutosDaPagina(
+                new DOMParser().parseFromString(html, "text/html")
+            ))
+            .catch(() => produtos);
+    }
+
     const formulario = document.getElementById("form-pesquisa");
 
     if (formulario) {
         formulario.addEventListener("submit", event => {
-            pesquisarProdutos(event, produtos);
+            pesquisarProdutos(event, produtosPesquisa);
         });
     }
 
