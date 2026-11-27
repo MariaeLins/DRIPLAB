@@ -37,7 +37,7 @@
     --rosa: #EB238B;
     --roxo: #5E00FF;
     --lima: #B9CE34;
-    --oliva: #4A5016;
+    --vinho-escuro: #5E0E38;
     --preto: #000000;
     --escuro: #2A2A2A;
     --escuro-card: #151515;
@@ -899,7 +899,7 @@ h1, h2, h3 {
     text-decoration: underline;
 }
 
-/* ---------- PARCERIA (Figma "PARCERIA": faixa diagonal) ---------- */
+/* ---------- PARCERIA ---------- */
 
 body#parceria {
     background: var(--preto);
@@ -910,7 +910,7 @@ body#parceria {
     padding: 90px 20px 80px;
     background: linear-gradient(150deg,
         var(--preto) 0 28%,
-        var(--oliva) 28% 64%,
+        var(--vinho-escuro) 28% 64%,
         var(--preto) 64% 100%);
 }
 
@@ -930,7 +930,7 @@ body#parceria {
     text-align: center;
 }
 
-/* ---------- PERFIL (Figma "PERFIL TELA": moldura roxa) ---------- */
+/* ---------- PERFIL ---------- */
 
 body#perfil {
     background: var(--roxo);
@@ -940,7 +940,6 @@ body#perfil {
     padding: 22px;
 }
 
-/* No perfil o rodapé é cinza, como no Figma */
 body#perfil .rodape {
     background: var(--cinza);
 }
@@ -1015,7 +1014,6 @@ body#perfil .rodape {
     margin-top: 34px;
 }
 
-/* Lista de pedidos */
 .lista-pedidos {
     display: flex;
     flex-direction: column;
@@ -1061,7 +1059,7 @@ body#perfil .rodape {
     color: var(--cinza-claro);
 }
 
-/* ---------- CARRINHO (Figma "Frame 17") ---------- */
+/* ---------- CARRINHO ---------- */
 
 .pagina-carrinho {
     display: grid;
@@ -1161,7 +1159,7 @@ body#perfil .rodape {
     color: var(--rosa);
 }
 
-/* Carrinho vazio: ícone do carrinho com o X roxo do Figma */
+/* Carrinho vazio: ícone do carrinho com o X roxo */
 #mensagem-carrinho {
     display: none;
     padding: 60px 20px;
@@ -1250,7 +1248,7 @@ body#perfil .rodape {
     color: var(--cinza-claro);
 }
 
-/* ---------- NOVIDADES (Figma "NOVIDADES ABA") ---------- */
+/* ---------- NOVIDADES ---------- */
 
 body#novidades {
     background: var(--preto);
@@ -1311,7 +1309,7 @@ body#novidades {
     font-size: 14px;
 }
 
-/* ---------- RODAPÉ (Figma: cartão roxo com o raio) ---------- */
+/* ---------- RODAPÉ ---------- */
 
 .rodape {
     position: relative;
@@ -1367,7 +1365,7 @@ body#novidades {
     opacity: 0.8;
 }
 
-/* ---------- AVISO (toast) ---------- */
+/* ---------- AVISO ---------- */
 
 .aviso {
     position: fixed;
