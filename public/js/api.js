@@ -1,5 +1,7 @@
 
-const API_URL = "http://localhost:3000";
+// Live Server (porta 5500) chama a API na porta 3000.
+// Nos outros casos (npm start ou Render) usa o mesmo endereço do site.
+const API_URL = location.port === "5500" ? "http://localhost:3000" : "";
 
 async function requisicaoAPI(endpoint, opcoes = {}) {
     const token = sessionStorage.getItem('token');
