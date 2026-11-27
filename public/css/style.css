@@ -37,7 +37,7 @@
     --rosa: #EB238B;
     --roxo: #5E00FF;
     --lima: #B9CE34;
-    --vinho-escuro: #5E0E38;
+    --oliva: #4A5016;
     --preto: #000000;
     --escuro: #2A2A2A;
     --escuro-card: #151515;
@@ -910,7 +910,7 @@ body#parceria {
     padding: 90px 20px 80px;
     background: linear-gradient(150deg,
         var(--preto) 0 28%,
-        var(--vinho-escuro) 28% 64%,
+        var(--oliva) 28% 64%,
         var(--preto) 64% 100%);
 }
 
