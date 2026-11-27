@@ -9,6 +9,11 @@ const sequelize = new Sequelize(
         host: process.env.DB_HOST,
         port: process.env.DB_PORT,
         dialect: 'mysql',
+        // Banco na nuvem (ex.: TiDB Cloud) exige conexão segura (SSL).
+        // No computador local deixe DB_SSL vazio ou false.
+        dialectOptions: process.env.DB_SSL === 'true'
+            ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }
+            : {},
     }
 );
 
