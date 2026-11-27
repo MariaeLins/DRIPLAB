@@ -39,7 +39,10 @@ sequelize.authenticate()
     .then(() => console.log('Conectado ao banco de dados'))
     .catch(erro => console.error('Erro ao conectar:', erro));
 
-app.listen(3000, (erro) => {
+// O Render escolhe a porta pela variável PORT (no computador usa 3000)
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, (erro) => {
     // No Express 5, se a porta não puder ser usada, o erro chega aqui
     if (erro) {
         if (erro.code === 'EADDRINUSE') {
@@ -50,6 +53,6 @@ app.listen(3000, (erro) => {
         return;
     }
 
-    console.log('Servidor rodando na porta 3000');
-    console.log('Abra no navegador: http://localhost:3000');
+    console.log(`Servidor rodando na porta ${PORT}`);
+    console.log(`Abra no navegador: http://localhost:${PORT}`);
 });
